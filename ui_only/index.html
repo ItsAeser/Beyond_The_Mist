@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PixelCraft Realms — 2D top-down 2.5D pixel-art survival sandbox with infinite biomes, tiered mountains, crafting stations, bosses, and vehicles.">
+    <meta property="og:title" content="PixelCraft Realms — 2D Sandbox Adventure">
+    <meta property="og:description" content="Explore infinite 2.5D pixel-art biomes, mine ores, build bases, craft gear, and battle bosses right in your browser.">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230f172a'/><rect x='2' y='7' width='12' height='7' fill='%2378350f'/><rect x='2' y='4' width='12' height='4' fill='%2322c55e'/><rect x='5' y='2' width='6' height='2' fill='%234ade80'/></svg>">
+    <title>PixelCraft Realms — 2D Sandbox Adventure</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/custom_ui_kit.css" id="customUiKitStylesheet" disabled>
+    <link rel="stylesheet" href="css/cozy_ui_polish.css" id="cozyUiPolishStylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+</head>
+
+<body class="cozy-tactile">
+    <!-- Full-screen pixel-art game canvas + live shader post-processing overlay -->
+    <canvas id="gameCanvas"></canvas>
+    <div id="shaderOverlay" class="shader-overlay"></div>
+    <div id="scanlineOverlay" class="scanline-overlay hidden"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fullscreen-overlay">
+        <div class="loading-box">
+            <h1>PixelCraft Realms</h1>
+            <p id="loadingText">Preparing infinite world...</p>
+            <div class="progress-track">
+                <div id="loadingBar" class="progress-fill" style="width: 10%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Iconic Minecraft-Style Home Screen (Live sunlit 2.5D world panorama!) -->
+    <div id="titleScreen" class="fullscreen-overlay mc-home-overlay hidden">
+        <!-- Main Landing Menu -->
+        <div id="homeMainMenu" class="mc-landing">
+            <div class="mc-logo-wrap">
+                <h1 class="mc-logo">PIXELCRAFT</h1>
+                <div class="mc-logo-sub">REALMS</div>
+                <div id="mcSplashText" class="mc-splash">Craft. Build. Survive!</div>
+                <div style="font-size:11px;color:#94a3b8;letter-spacing:1.5px;margin-top:4px;">v1.0.0</div>
+            </div>
+            <div class="mc-btn-stack">
+                <button type="button" class="mc-btn primary" data-home="play">Singleplayer</button>
+                <button type="button" class="mc-btn" data-home="multiplayer">Shared Worlds</button>
+                <button type="button" class="mc-btn" data-home="tutorial">How to Play</button>
+                <div class="mc-btn-pair">
+                    <button type="button" class="mc-btn" data-home="settings">Options...</button>
+                    <button type="button" id="btnHomeQuickPlay" class="mc-btn">Quick Start</button>
+                </div>
+            </div>
+            <div class="mc-footer">
+                <span>PixelCraft Realms 1.0</span>
+                <span>2.5D Infinite Sandbox · Pixel Crawler Pack</span>
+            </div>
+        </div>
+
+        <!-- Sub-Pages Overlay Card (World Select / Shared Worlds / Tutorial / Settings) -->
+        <div id="homeSubCard" class="title-card home-card hidden">
+            <div class="home-header">
+                <div class="home-brand">
+                    <h2 id="homeSubTitle" class="home-sub-title">Singleplayer</h2>
+                </div>
+                <nav class="home-nav">
+                    <button type="button" class="home-tab" data-home="main">← Back to Title</button>
+                </nav>
+            </div>
+
+            <!-- PLAY TAB -->
+            <section id="homePagePlay" class="home-page hidden">
+                <p class="subtitle">Start with nothing. Forage, punch trees, craft tools, wire sparkwire circuits,
+                    explore 3 realms &amp; slay 6 bosses.</p>
+
+                <div class="section-label">Game Mode</div>
+                <div class="mode-row">
+                    <button type="button" class="mode-btn active" data-mode="survival">⚔ Survival</button>
+                    <button type="button" class="mode-btn" data-mode="hardcore">💀 Hardcore</button>
+                    <button type="button" class="mode-btn" data-mode="creative">✨ Creative</button>
+                </div>
+
+                <div class="section-label">Choose Your Class (Melee · Ranged · Magic · Summoner)</div>
+                <div id="classSelector" class="class-grid four"></div>
+
+                <div class="seed-row">
+                    <label for="seedInput">World Seed</label>
+                    <input type="text" id="seedInput" placeholder="Leave blank for random seed..." maxlength="24">
+                    <button id="startGameBtn" class="pixel-btn primary">Create World</button>
+                </div>
+
+                <div class="section-label">Custom World Rules</div>
+                <div class="settings-grid" style="margin-bottom:10px;">
+                    <label class="setting-row"><span>Hunger / Stamina Drain</span><input type="checkbox" id="ruleHunger"
+                            checked></label>
+                    <label class="setting-row"><span>Temperature Hazards</span><input type="checkbox" id="ruleTemp"
+                            checked></label>
+                    <label class="setting-row"><span>Enemy Difficulty</span>
+                        <select id="ruleDiff" class="shader-select">
+                            <option value="peaceful">Peaceful</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="saved-section">
+                    <div class="section-label">Saved Worlds (Python JSON Saves)</div>
+                    <div id="saveList" class="save-list"></div>
+                </div>
+            </section>
+
+            <!-- MULTIPLAYER / SHARED WORLDS TAB -->
+            <section id="homePageMultiplayer" class="home-page hidden">
+                <p class="subtitle">Join persistent shared worlds saved on your Python Flask server so friends can play
+                    together anytime.</p>
+                <div class="section-label">Shared Cloud Worlds</div>
+                <div id="sharedWorldList" class="save-list" style="max-height:260px;"></div>
+                <div class="tut-footer">
+                    <button type="button" class="pixel-btn primary" data-home="play">+ Create New World</button>
+                </div>
+            </section>
+
+            <!-- TUTORIAL TAB -->
+            <section id="homePageTutorial" class="home-page hidden">
+                <div class="tut-grid">
+                    <div class="tut-card">
+                        <h4>1. Start From Nothing</h4>
+                        <p>You spawn empty-handed in a wild Emerald Meadow. Forage gleaming <b>sticks</b>,
+                            <b>pebbles</b>, <b>coal</b>, and <b>berry bushes</b> using <b>L-Click</b> or <b>E</b>, or
+                            punch trees with bare hands.</p>
+                        <div class="tut-path">Bench → Lumber Mill → Spinning Wheel → Grill → Stone Breaker → Grain Mill
+                            → Juicer → Loom → Metal Smelter → Oven → Gem Cutter → Essence Table</div>
+                    </div>
+                    <div class="tut-card">
+                        <h4>2. Controls &amp; Mobility</h4>
+                        <ul class="tut-list">
+                            <li><b>WASD / Arrows</b> Move · <b>Shift</b> Sprint</li>
+                            <li><b>L-Click (hold)</b> Mine, Chop, Attack, Yoyo, Laser, Summon</li>
+                            <li><b>R-Click / Space</b> Place, Eat, Drink, Summon Boss</li>
+                            <li><b>E</b> Open Chest, Door, Lever, Bed, Portal, Enchant, NPC</li>
+                            <li><b>C</b> Crafting (List &amp; 3×3 Grid) · <b>I / Tab</b> Bag &amp; Armor</li>
+                            <li><b>F</b> Grappling Hook · <b>G</b> Firework Boost · <b>Q</b> Fly / Dash</li>
+                            <li><b>N</b> Minimap Zoom · <b>+ / -</b> World Zoom · <b>M</b> Mute</li>
+                        </ul>
+                    </div>
+                    <div class="tut-card">
+                        <h4>3. Class &amp; Boss Progression</h4>
+                        <ul class="tut-list">
+                            <li><b>4 Classes</b>: Knight (Melee), Rogue (Ranged), Wizard (Magic), Summoner (Minions).
+                            </li>
+                            <li><b>6 Bosses</b>: Forest Sentinel → Grok, Orc Warlord → <b>Crimson Colossus</b> (unlocks
+                                <b>Ascended Era</b>!) → Malakor Lich → <b>Vaelor, Void Wyrm</b> → <b>Tempest
+                                    Sovereign</b>.</li>
+                            <li><b>Accessories &amp; Reforge</b>: Equip up to 4 accessories in Bag &amp; reforge held
+                                gear for <b>Warding / Menacing / Legendary</b>!</li>
+                            <li><b>Town Housing</b>: Enclosed room (8+ walls, light, bed/table) attracts Blacksmith,
+                                Merchant, Wizard &amp; Nurse!</li>
+                        </ul>
+                    </div>
+                    <div class="tut-card">
+                        <h4>4. Crafting &amp; Circuits</h4>
+                        <ul class="tut-list">
+                            <li><b>3×3 Crafting Grid</b>: Switch <b>3×3 Grid</b> inside Crafting <b>[C]</b> for shaped
+                                recipes!</li>
+                            <li><b>Sparkwire Circuits</b>: Place Dust, Lever, Glow Lantern &amp; Piston. Flip Lever with
+                                <b>E</b> to power lamps, pistons &amp; doors!</li>
+                            <li><b>3 Realms</b>: Build &amp; enter <b>Emberdeep Gate</b> (Inferno Ore) &amp; <b>Void
+                                    Rift Gate</b> (Rift Walkers &amp; Vaelor, Void Wyrm).</li>
+                            <li><b>Enchanting</b>: Spend XP or Essence at an <b>Enchanting / Essence Table</b> for
+                                Sharpness, Efficiency, Fortune, Mending &amp; Arcane!</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tut-footer">
+                    <button type="button" class="pixel-btn primary" data-go-home="play">Ready to Play →</button>
+                </div>
+
+                <!-- Interactive Searchable Item Codex (All 169 Items: Sources, Drops & Uses!) -->
+                <div class="codex-section">
+                    <div class="section-label" style="margin:0 0 8px;">🌌 Dimensions &amp; How to Reach Them</div>
+                    <div class="dim-grid">
+                        <div class="dim-card overworld">
+                            <div class="dim-title">🌍 Overworld <span class="dim-tier">T1–T10</span></div>
+                            <p><b>How to get here:</b> Starting realm (return through any Emberdeep or Void Rift Gate
+                                with <b>[E]</b>).</p>
+                            <p><b>Biomes:</b> Spawn safe in <b>Emerald Meadow (T1)</b> → Forest, Amber Woods, Jungle,
+                                Sunken Atolls, Highlands, Desert, Frostpeak, Mycelium &amp; Blightlands.</p>
+                            <p><b>Bosses:</b> Forest Sentinel · Grok, Orc Warlord · Crimson Colossus · Malakor Lich ·
+                                Tempest Sovereign.</p>
+                        </div>
+                        <div class="dim-card nether">
+                            <div class="dim-title">🔥 The Emberdeep <span class="dim-tier">T10 · Inferno</span></div>
+                            <p><b>How to get here:</b> Craft an <b>Emberdeep Gate</b> at the <b>Crafting Bench</b>
+                                (<i>12 Stone + 6 Coal + 2 Iron Bar</i>), place it, and press <b>[E]</b> to travel.</p>
+                            <p><b>Exclusive Ores:</b> <b>Inferno Ore</b>, <b>Rough Ruby</b>, <b>Sunstone</b> &amp;
+                                <b>Obsidian</b>.</p>
+                            <p><b>Hazards:</b> Extreme heat (bring <b>Glacier Mint Shake</b> or <b>Frostguard Charm</b>)
+                                &amp; constant mob spawns!</p>
+                        </div>
+                        <div class="dim-card end">
+                            <div class="dim-title">✨ The Hollow Void <span class="dim-tier">T10 · Endgame</span></div>
+                            <p><b>How to get here:</b> Craft a <b>Void Rift Gate</b> at the <b>Anvil</b> (<i>4 Blight
+                                    Shard + 8 Crystal + 4 Aetherium Bar</i>), place it, and press <b>[E]</b> to travel.
+                            </p>
+                            <p><b>Exclusive Loot:</b> <b>Aetherium</b>, <b>Rough Ruby</b>, <b>Blight Shards</b> &amp;
+                                <b>Crystal</b>.</p>
+                            <p><b>Final Boss:</b> Summon <b>Vaelor, Void Wyrm</b> with <b>Void Wyrm Sigil</b> to win
+                                <b>Voidglider Wings</b> &amp; <b>Astral Laser Gun</b>!</p>
+                        </div>
+                    </div>
+
+                    <div class="codex-header">
+                        <div class="section-label" style="margin:0;">📖 Item Encyclopedia — All Items, Drops &amp; Uses
+                            (<span id="codexCount">0</span>)</div>
+                        <input type="text" id="codexSearchInput" class="codex-search"
+                            placeholder="Search items, mobs, biomes, stations, uses...">
+                    </div>
+                    <div class="craft-tabs" id="codexCatTabs" style="margin:8px 0;">
+                        <button type="button" class="craft-tab active" data-codex="all">All</button>
+                        <button type="button" class="craft-tab" data-codex="resource">Resources</button>
+                        <button type="button" class="craft-tab" data-codex="tool">Tools</button>
+                        <button type="button" class="craft-tab" data-codex="weapon">Weapons</button>
+                        <button type="button" class="craft-tab" data-codex="gear">Armor &amp; Charms</button>
+                        <button type="button" class="craft-tab" data-codex="food">Food &amp; Potions</button>
+                        <button type="button" class="craft-tab" data-codex="placeable">Stations &amp; Build</button>
+                        <button type="button" class="craft-tab" data-codex="special">Boss &amp; Vehicles</button>
+                    </div>
+                    <div id="codexList" class="codex-list"></div>
+                </div>
+            </section>
+
+            <!-- SETTINGS TAB -->
+            <section id="homePageSettings" class="home-page hidden">
+                <div class="section-label">Beautiful Shader Preset (Live Preview Behind This Panel!)</div>
+                <div id="shaderCards" class="shader-cards"></div>
+
+                <div class="settings-grid">
+                    <label class="setting-row">
+                        <span>Master Volume</span>
+                        <div class="setting-ctrl">
+                            <input type="range" id="setVolume" min="0" max="100" value="70">
+                            <span id="setVolumeVal">70%</span>
+                        </div>
+                    </label>
+                    <label class="setting-row">
+                        <span>Music (BGM) Volume</span>
+                        <div class="setting-ctrl">
+                            <input type="range" id="setMusicVol" min="0" max="100" value="55">
+                            <span id="setMusicVolVal">55%</span>
+                        </div>
+                    </label>
+                    <label class="setting-row">
+                        <span>Ambience Volume</span>
+                        <div class="setting-ctrl">
+                            <input type="range" id="setAmbienceVol" min="0" max="100" value="40">
+                            <span id="setAmbienceVolVal">40%</span>
+                        </div>
+                    </label>
+                    <label class="setting-row">
+                        <span>SFX Volume</span>
+                        <div class="setting-ctrl">
+                            <input type="range" id="setSfxVol" min="0" max="100" value="80">
+                            <span id="setSfxVolVal">80%</span>
+                        </div>
+                    </label>
+                    <div class="setting-row" style="grid-column: 1 / -1; align-items:center;">
+                        <span>BGM Track <small style="opacity:.65;">(drop .ogg/.mp3 into
+                                <code>assets/audio/</code>)</small></span>
+                        <div class="setting-ctrl" style="gap:8px;">
+                            <span id="bgmNowPlaying" style="font-size:11px;color:#7dd3fc;">Built-in Synth</span>
+                            <button type="button" id="btnReloadBgm" class="btn-secondary"
+                                style="padding:4px 10px;font-size:11px;">↻ Reload BGM</button>
+                        </div>
+                    </div>
+                    <label class="setting-row">
+                        <span>World Zoom (Tile Size)</span>
+                        <div class="setting-ctrl">
+                            <input type="range" id="setTileSize" min="24" max="96" step="2" value="48">
+                            <span id="setTileSizeVal">48px</span>
+                        </div>
+                    </label>
+                    <label class="setting-row">
+                        <span>Lighting &amp; Bloom Quality</span>
+                        <select id="setBloom" class="shader-select">
+                            <option value="ultra">Ultra Glow</option>
+                            <option value="standard" selected>Standard</option>
+                            <option value="off">Off (Fastest)</option>
+                        </select>
+                    </label>
+                    <label class="setting-row">
+                        <span>Minimap Default Size</span>
+                        <select id="setMinimapSize" class="shader-select">
+                            <option value="240" selected>Sharp (240px)</option>
+                            <option value="320">Ultra (320px)</option>
+                        </select>
+                    </label>
+                    <label class="setting-row">
+                        <span>UI Theme Mode</span>
+                        <select id="setUiMode" class="shader-select">
+                            <option value="light" selected>Light Mode (Warm)</option>
+                            <option value="dark">Dark Mode (Deep)</option>
+                        </select>
+                    </label>
+                    <label class="setting-row">
+                        <span>Screen Shake</span>
+                        <input type="checkbox" id="setShake" checked>
+                    </label>
+                    <label class="setting-row">
+                        <span>Cloud Shadows</span>
+                        <input type="checkbox" id="setClouds" checked>
+                    </label>
+                    <label class="setting-row">
+                        <span>Ambient Biome Particles</span>
+                        <input type="checkbox" id="setParticles" checked>
+                    </label>
+                    <label class="setting-row">
+                        <span>CRT Scanlines Overlay</span>
+                        <input type="checkbox" id="setScanlines">
+                    </label>
+                    <label class="setting-row">
+                        <span>Keep Inventory on Death</span>
+                        <input type="checkbox" id="setKeepInv">
+                    </label>
+                    <label class="setting-row">
+                        <span>Auto-Switch Best Tool (Mine/Chop)</span>
+                        <input type="checkbox" id="setAutoTool" checked>
+                    </label>
+                    <label class="setting-row">
+                        <span>Custom UI Kit Theme <small style="opacity:.7;">(uncheck to undo)</small></span>
+                        <input type="checkbox" id="setCustomUiKit" checked>
+                    </label>
+                </div>
+
+                <div class="section-label">Keybinds (Click Any Key to Rebind · Esc Cancels)</div>
+                <div id="keybindsGrid" class="settings-grid kb-grid"></div>
+
+                <div class="tut-footer">
+                    <button type="button" id="btnResetKeybinds" class="pixel-btn small">Reset Keybinds</button>
+                    <button type="button" id="btnResetSettings" class="pixel-btn danger small">Reset Defaults</button>
+                    <button type="button" class="pixel-btn primary" data-go-home="play">Done</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Active In-Game HUD -->
+    <div id="hudRoot" class="hidden">
+        <div id="lowHpVignette" class="low-hp-vignette hidden"></div>
+        <!-- Top Left: Subtle World Info Whisper -->
+        <div class="hud-top-left compact">
+            <div id="worldStatus" class="world-status">Day 1 · Emerald Meadow</div>
+            <div id="goalTracker" class="goal-tracker">Goal: Gather Sticks &amp; Stones</div>
+            <div id="pinnedRecipeChip" class="goal-tracker hidden" style="color:#99f6e4;border-color:rgba(45,212,191,0.45);cursor:pointer;" title="Click to unpin"></div>
+        </div>
+
+        <!-- Top Center: Boss Health Bar -->
+        <div id="bossBarWrap" class="boss-bar-wrap hidden">
+            <div id="bossName" class="boss-name">BOSS</div>
+            <div class="boss-track">
+                <div id="bossHpFill" class="boss-fill"></div>
+                <span id="bossHpText" class="boss-text">0 / 0</span>
+            </div>
+        </div>
+
+        <!-- Biome Discovery Region Banner -->
+        <div id="biomeBanner" class="biome-banner">
+            <div id="biomeBannerName" class="biome-banner-name">Emerald Meadow</div>
+            <div id="biomeBannerSub" class="biome-banner-sub">Sunlit Rolling Plains</div>
+        </div>
+
+        <!-- Top Right: High-Quality Hillshaded Minimap & Minimal Actions -->
+        <div class="hud-top-right">
+            <div class="minimap-frame" style="position:relative;">
+                <canvas id="minimapCanvas" width="240" height="240" style="width:160px;height:160px;image-rendering:pixelated;"></canvas>
+                <button type="button" id="btnExpandMap" title="Expand Fullscreen Map [Shift+M]" style="position:absolute;top:5px;left:5px;width:22px;height:22px;border-radius:4px;border:1px solid rgba(148,163,184,0.45);background:rgba(15,23,42,0.82);color:#e2e8f0;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;">⛶</button>
+                <div id="minimapCoords" class="minimap-coords">0, 0</div>
+            </div>
+            <div class="quick-btns">
+                <button id="btnOpenBounty" class="icon-btn sq" title="Bounty Board, Treasure Map &amp; Shrine [B]">📜</button>
+                <button id="btnOpenAch" class="icon-btn sq" title="Achievements &amp; Lore Journal [J]">🏅</button>
+                <button id="btnOpenMastery" class="icon-btn sq" title="Mastery Skill Tree [K]">⭐</button>
+                <button id="btnOpenBosses" class="icon-btn sq" title="Boss Tracker &amp; Trophies [O]">👑</button>
+                <button id="btnOpenWaypoints" class="icon-btn sq" title="Waypoints [P] (or click minimap)">📍</button>
+                <button id="btnMuteToggle" class="icon-btn sq" title="Mute Audio">🔊</button>
+                <button id="btnMenuToggle" class="icon-btn sq" title="Menu / Settings">☰</button>
+            </div>
+        </div>
+
+        <!-- Right Drawer: Hand-Only Crafting Menu [C] -->
+        <!-- Toast Notifications -->
+        <div id="toastBox" class="toast-box"></div>
+
+        <!-- Creative Command Console [T] -->
+        <div id="cmdConsole" class="cmd-console hidden">
+            <div id="cmdResult" class="cmd-result"></div>
+            <input id="cmdInput" type="text" spellcheck="false" autocomplete="off"
+                placeholder="tp 30 30 · find snowpass · find grotto · find quarry · find desert · find inn · find farm · find cabin · list · help">
+        </div>
+        <style>
+            .cmd-console {
+                position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%);
+                width: min(560px, 92%); z-index: 60;
+                background: rgba(8, 15, 26, 0.94);
+                border: 2px solid #155e75; border-radius: 8px;
+                box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+                padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+                font-family: Consolas, monospace;
+            }
+            .cmd-result { color: #cbd5e1; font-size: 12px; line-height: 1.5; min-height: 16px;
+                white-space: pre-wrap; max-height: 110px; overflow: auto; }
+            #cmdInput {
+                background: rgba(2, 8, 16, 0.9); border: 1px solid #1e3a4f; border-radius: 5px;
+                color: #e2e8f0; font-family: Consolas, monospace; font-size: 13px;
+                padding: 7px 9px; outline: none; width: 100%; box-sizing: border-box;
+            }
+            #cmdInput:focus { border-color: #2dd4bf; }
+            .cmd-console.hidden { display: none !important; }
+        </style>
+
+        <!-- Bottom Center: Vitals (Hearts, Mana, Hunger, XP) + Hotbar -->
+        <div class="hud-bottom">
+            <div id="selectedItemLabel" class="selected-item-label">Empty Hand</div>
+            <div class="bottom-vitals">
+                <div class="vitals-top-row">
+                    <div id="statusEffectsRow" class="status-row"></div>
+                    <div id="heartsRow" class="hearts-row" aria-label="Health Hearts"></div>
+                    <div class="stat-badges inline">
+                        <span id="lvlBadge" class="badge lvl">LV 1</span>
+                        <span id="defBadge" class="badge def">DEF 0</span>
+                        <span id="coinBadge" class="badge coin">🪙 0</span>
+                        <span id="tempBadge" class="badge">🌡 OK</span>
+                    </div>
+                </div>
+                <div class="slim-bars">
+                    <div class="bar-track slim">
+                        <div id="mpBar" class="bar-fill mp"></div><span id="mpText" class="bar-text">50/50</span>
+                    </div>
+                    <div class="bar-track slim">
+                        <div id="hungerBar" class="bar-fill food"></div><span id="hungerText"
+                            class="bar-text">100%</span>
+                    </div>
+                </div>
+                <div class="bar-track xp-track" title="Stamina — [Space] Dodge Roll / [Q] Special Attack">
+                    <div id="staminaBar" class="bar-fill" style="background:linear-gradient(90deg,#06b6d4,#67e8f9);width:100%"></div>
+                </div>
+                <div class="bar-track xp-track">
+                    <div id="xpBar" class="bar-fill xp"></div>
+                </div>
+            </div>
+            <div id="hotbar" class="hotbar"></div>
+        </div>
+    </div>
+
+    <!-- Inventory & Equipment Modal -->
+    <div id="inventoryModal" class="modal-overlay hidden">
+        <div class="bag-shell">
+            <div class="bag-tabs">
+                <button type="button" class="bag-tab active" data-bagtab="bag">Bag</button>
+                <button type="button" class="bag-tab" data-bagtab="crafting">Crafting</button>
+                <button type="button" class="bag-tab" data-bagtab="map">Map</button>
+                <button type="button" class="bag-tab" data-bagtab="quests">Quests</button>
+                <button type="button" id="btnBagLightDark" class="bag-tab" style="width:auto;padding:0 14px;margin-left:auto;" title="Toggle Light / Dark Mode">🌙 Dark</button>
+            </div>
+            <div class="bag-columns">
+                <div class="bag-panel bag-main">
+                    <!-- Tab 1: Bag -->
+                    <div id="bagTabBag" class="bag-pane">
+                        <div class="bag-pane-head">
+                            <h1 id="invModalTitle" class="bag-title">Bag</h1>
+                            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                                <button id="btnReforgeItem" class="bag-mini-btn">⚒ Reforge (25🪙)</button>
+                                <button id="btnOpenEnchant" class="bag-mini-btn primary">✨ Enchant</button>
+                                <input type="text" id="invSearchInput" class="bag-search" placeholder="Search items...">
+                            </div>
+                        </div>
+                        <div id="inventoryGrid" class="inv-grid bag-grid"></div>
+                        <div class="bag-hotbar-sep">
+                            <span>Hotbar (1–9)</span>
+                        </div>
+                        <div id="bagHotbarGrid" class="bag-hotbar-grid"></div>
+                    </div>
+
+                    <!-- Tab 2: Crafting -->
+                    <div id="bagTabCrafting" class="bag-pane hidden">
+                        <div class="bag-pane-head">
+                            <h1 class="bag-title">Crafting</h1>
+                            <button id="btnCraftModeToggle" class="bag-mini-btn">3×3 Grid</button>
+                        </div>
+                        <div id="craftGridPanel" class="craft-grid-panel hidden">
+                            <div id="craftGridCells" class="craft-grid-3x3"></div>
+                            <div id="craftGridResult" class="craft-grid-result"></div>
+                        </div>
+                        <div class="craft-tabs">
+                            <button class="craft-tab active" data-cat="all">All</button>
+                            <button class="craft-tab" data-cat="tools">Tools</button>
+                            <button class="craft-tab" data-cat="weapons">Gear</button>
+                            <button class="craft-tab" data-cat="building">Build</button>
+                            <button class="craft-tab" data-cat="stations">Stations</button>
+                        </div>
+                        <div id="craftingList" class="crafting-list" style="max-height:300px;"></div>
+                    </div>
+
+                    <!-- Tab 3: Map -->
+                    <div id="bagTabMap" class="bag-pane hidden">
+                        <div class="bag-pane-head">
+                            <h1 class="bag-title">Map</h1>
+                            <button type="button" id="btnBagExpandMap" class="bag-mini-btn primary">⛶ Fullscreen Map</button>
+                        </div>
+                        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                            <canvas id="bagMapCanvas" width="480" height="320" style="width:100%;height:260px;image-rendering:pixelated;border:3px solid #8b6d9c;background:#0f172a;cursor:crosshair;"></canvas>
+                            <div id="bagMapCoords" style="font:600 12px 'Pixelify Sans',monospace;color:#494d7e;">Click map to drop a waypoint</div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Quests -->
+                    <div id="bagTabQuests" class="bag-pane hidden">
+                        <div class="bag-pane-head">
+                            <h1 class="bag-title">Quests</h1>
+                        </div>
+                        <div id="bagQuestsList" style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;"></div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Equipped -->
+                <div class="bag-panel bag-side">
+                    <h1 class="bag-title" style="font-size:22px;">Equipped</h1>
+                    <div class="bag-eq-group">
+                        <div class="bag-eq-lbl">Armor</div>
+                        <div id="equippedArmorSlot" class="equip-slot bag-eq-slot">None</div>
+                    </div>
+                    <div class="bag-eq-group">
+                        <div class="bag-eq-lbl">Charms (3)</div>
+                        <div id="charmSlots" class="acc-slots bag-acc-row"></div>
+                    </div>
+                    <div class="bag-eq-group">
+                        <div class="bag-eq-lbl">Accessories (4)</div>
+                        <div id="accessorySlots" class="acc-slots bag-acc-row"></div>
+                    </div>
+                    <button type="button" id="btnBagClose" class="bag-close-btn modal-close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chest Storage Modal -->
+    <div id="chestModal" class="modal-overlay hidden">
+        <div class="modal-card wide">
+            <div class="panel-header">
+                <h3>Storage Chest</h3>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button type="button" id="btnChestQuickStack" class="pixel-btn small" title="Deposit matching items into chest">⤓ Quick-Stack</button>
+                    <button type="button" id="btnChestSort" class="pixel-btn small" title="Sort chest contents alphabetically">⇅ Sort</button>
+                    <button class="close-btn modal-close">✕</button>
+                </div>
+            </div>
+            <div class="chest-split">
+                <div>
+                    <div class="section-label">Chest Contents (Click to Take)</div>
+                    <div id="chestGrid" class="inv-grid"></div>
+                </div>
+                <div>
+                    <div class="section-label">Your Bag (Click to Store)</div>
+                    <div id="chestPlayerGrid" class="inv-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Friendly NPC Trade / Heal Modal -->
+    <div id="npcModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="panel-header">
+                <h3 id="npcName">Village Guide</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <div class="npc-top">
+                <span id="npcCoins" class="badge coin">Your Gold: 0</span>
+                <button id="btnHealNPC" class="pixel-btn primary small">Full Heal (15 Gold)</button>
+            </div>
+            <div class="section-label" style="margin:4px 0 2px;">Assign Villager Job</div>
+            <div id="npcJobRow" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;"></div>
+            <div id="npcShopList" class="crafting-list"></div>
+        </div>
+    </div>
+
+    <!-- Pause / Save-Load Menu Modal -->
+    <div id="menuModal" class="modal-overlay hidden">
+        <div class="modal-card narrow">
+            <div class="panel-header">
+                <h3>Paused</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <div class="menu-stack">
+                <button id="btnResumeGame" class="pixel-btn primary">Resume Game</button>
+                <div class="event-btn-row" style="grid-template-columns:1fr 1fr;">
+                    <button id="btnPauseTutorial" class="pixel-btn small">📖 Tutorial</button>
+                    <button id="btnPauseSettings" class="pixel-btn small">⚙ Settings</button>
+                </div>
+                <button id="btnOpenMods" class="pixel-btn">Mods &amp; Shaders</button>
+                <button id="btnSaveGame" class="pixel-btn">Save World (Python JSON)</button>
+                <button id="btnSaveSharedWorld" class="pixel-btn primary">☁ Sync Shared Cloud World</button>
+                <button id="btnQuitTitle" class="pixel-btn danger">Save &amp; Quit to Title</button>
+            </div>
+            <div class="controls-mini">
+                <p><b>L-Click</b>: Mine / Attack / Yoyo / Laser · <b>R-Click</b>: Place / Use / Vehicle</p>
+                <p><b>E</b>: Interact / Village / Portal · <b>B</b>: Blueprints · <b>R</b>: Build Step</p>
+                <p><b>V</b>: Mount Vehicle · <b>F</b>: Grapple · <b>G</b>: Firework · <b>Q</b>: Glider / Fly</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Holographic Blueprint Selector Modal -->
+    <div id="blueprintModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="panel-header">
+                <h3>📐 Holographic Blueprints</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <p class="modal-hint">Select a blueprint to project onto the world, then press <b>[R]</b> to assemble each
+                step!</p>
+            <div id="blueprintList" class="crafting-list"></div>
+        </div>
+    </div>
+
+    <!-- Dedicated Workbench / Station GUI Modal (inspired by clean teal & amber crafting UI) -->
+    <div id="stationModal" class="modal-overlay hidden">
+        <div id="stationModalCard" class="wb-shell">
+            <!-- Golden-Amber Top Header Bar with Tabs -->
+            <div class="wb-topbar">
+                <span class="wb-keycap" title="Switch Tab">Q</span>
+                <div class="wb-tabs">
+                    <button type="button" id="wbTabRecipes" class="wb-tab active">CRAFTING RECIPES</button>
+                    <button type="button" id="wbTabInfo" class="wb-tab">BENCH UPGRADE</button>
+                </div>
+                <span class="wb-keycap" title="Switch Tab">E</span>
+            </div>
+
+            <!-- RECIPES TAB -->
+            <div id="wbPageRecipes" class="wb-body">
+                <div class="wb-left">
+                    <div id="wbCatBar" class="wb-catbar"></div>
+                    <div id="stationGuiList" class="wb-list"></div>
+                </div>
+                <div class="wb-right">
+                    <div id="wbDetail" class="wb-detail"></div>
+                    <div class="wb-ing-box">
+                        <div class="wb-ing-header">
+                            <span class="wb-ing-line"></span>
+                            <span class="wb-ing-title">◆ INGREDIENTS ◆</span>
+                            <span class="wb-ing-line"></span>
+                        </div>
+                        <div id="wbIngredients" class="wb-ing-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATION INFO TAB -->
+            <div id="wbPageInfo" class="wb-info-page hidden">
+                <div class="wb-info-hero">
+                    <span id="stationGuiIcon" class="wb-info-icon">⚒</span>
+                    <div>
+                        <h3 id="stationGuiTitle">Crafting Bench</h3>
+                        <p id="stationGuiSub" class="wb-info-sub">Exclusive recipes for this station</p>
+                    </div>
+                </div>
+                <div id="wbInfoStats" class="wb-info-grid"></div>
+            </div>
+
+            <!-- Bottom Action Bar -->
+            <div class="wb-footer">
+                <div class="wb-footer-meta">
+                    <span id="wbStationBadge" class="wb-station-pill">⚒ Crafting Bench</span>
+                </div>
+                <div class="wb-footer-actions">
+                    <button type="button" id="wbBtnPin" class="wb-btn-back" title="Pin selected recipe to HUD">📌 PIN</button>
+                    <button type="button" id="wbBtnCraft" class="wb-btn-craft">
+                        <span class="wb-btn-key">Enter</span> CRAFT
+                    </button>
+                    <button type="button" id="wbBtnBack" class="wb-btn-back modal-close">
+                        <span class="wb-btn-key dark">Esc</span> BACK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Waypoints Manager Modal [P] -->
+    <div id="waypointsModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="panel-header">
+                <h3>📍 Waypoints</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <p class="modal-hint">Click directly on the minimap to drop a waypoint anywhere, or save your current
+                position below!</p>
+            <div class="seed-row" style="padding:8px;">
+                <input type="text" id="wpNameInput" placeholder="e.g. Base, Iron Cave, Portal..." maxlength="24">
+                <input type="color" id="wpColorInput" value="#38bdf8"
+                    style="width:36px;height:32px;padding:0;border:none;background:transparent;cursor:pointer;">
+                <button id="btnAddWaypointHere" class="pixel-btn primary small">+ Here</button>
+            </div>
+            <div id="waypointsList" class="crafting-list" style="max-height:280px;"></div>
+        </div>
+    </div>
+
+    <!-- Boss Progression Tracker & Trophy Guide [O] -->
+    <div id="bossTrackerModal" class="modal-overlay hidden">
+        <div class="modal-card wide">
+            <div class="panel-header">
+                <h3>👑 Boss Tracker &amp; Trophies</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <p class="modal-hint">Defeat all 6 Realm Bosses to claim their Trophies. Place trophies near your base to
+                gain permanent aura buffs!</p>
+            <div id="bossTrackerList" class="boss-grid"></div>
+        </div>
+    </div>
+
+    <!-- Enchanting Table Modal -->
+    <div id="enchantModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="panel-header">
+                <h3>✨ Enchanting Table</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <div class="npc-top">
+                <span id="enchantTarget" class="badge def">Selected: None</span>
+                <span id="enchantLvl" class="badge lvl">LV 1</span>
+            </div>
+            <div id="enchantList" class="crafting-list"></div>
+        </div>
+    </div>
+
+    <!-- Mods & Shader Presets Modal -->
+    <div id="modsModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="panel-header">
+                <h3>Mods, Resource Packs &amp; Shaders</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <div class="equip-bar">
+                <span class="equip-label">Visual Shader:</span>
+                <select id="shaderSelect" class="shader-select">
+                    <option value="fantasy">Lush Fantasy</option>
+                    <option value="golden">Golden Hour</option>
+                    <option value="dreamy">Dreamy Bloom</option>
+                    <option value="moonlit">Moonlit Emerald</option>
+                    <option value="crt">Retro CRT Glow</option>
+                    <option value="noir">Cinematic Noir</option>
+                    <option value="default">Crisp Classic</option>
+                </select>
+            </div>
+            <div class="section-label">Custom JSON Mod Packs (/api/mods · data/mods/)</div>
+            <div id="modsList" class="crafting-list"></div>
+        </div>
+    </div>
+
+    <!-- Dramatic Full-Screen Death Screen Overlay -->
+    <div id="deathScreen" class="death-overlay hidden">
+        <div class="death-card">
+            <div class="death-skull">💀</div>
+            <h1 id="deathTitle" class="death-title">YOU DIED</h1>
+            <p id="deathCause" class="death-cause">Slain in battle</p>
+            <div class="death-stats">
+                <span id="deathStatDay" class="death-pill">Day 1</span>
+                <span id="deathStatLvl" class="death-pill">LV 1</span>
+                <span id="deathStatLoc" class="death-pill">0, 0</span>
+                <span id="deathStatBiome" class="death-pill">Emerald Meadow</span>
+            </div>
+            <div id="deathNote" class="death-note hidden"></div>
+            <div class="death-actions">
+                <button type="button" id="btnDeathRespawn" class="pixel-btn primary death-btn">Respawn</button>
+                <button type="button" id="btnDeathTitle" class="pixel-btn death-btn">Title Screen</button>
+            </div>
+            <div id="deathRespawnHint" class="death-hint">Press Enter to respawn</div>
+        </div>
+    </div>
+
+    <!-- Core Modules -->
+    <script src="js/assets.js"></script>
+    <script src="js/noise.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/systems.js"></script>
+    <script src="js/lego_systems.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/crafting.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/combat.js"></script>
+    <!-- #10 Mastery Skill Tree Modal [K] -->
+    <div id="masteryModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="panel-header">
+                <h3>⭐ Mastery Skills</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <div class="npc-top">
+                <span id="masteryPtsBadge" class="badge lvl">0 Mastery Points</span>
+                <span class="modal-hint">Earn +1 point every Level Up!</span>
+            </div>
+            <div id="masteryList" class="crafting-list" style="max-height:340px;"></div>
+        </div>
+    </div>
+
+    <!-- #16 Inline Waypoint Pin Modal (Replaces window.prompt) -->
+    <div id="pinModal" class="modal-overlay hidden">
+        <div class="modal-card narrow">
+            <div class="panel-header">
+                <h3>📍 Drop Waypoint</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <div class="seed-row" style="padding:4px 0;">
+                <input type="text" id="pinNameInput" placeholder="Base, Iron Cave..." maxlength="24" style="flex:1;">
+                <input type="color" id="pinColorInput" value="#38bdf8" style="width:36px;height:32px;padding:0;border:none;background:transparent;cursor:pointer;">
+            </div>
+            <div class="death-actions" style="justify-content:flex-end;">
+                <button type="button" id="btnPinSave" class="pixel-btn primary small">Save Pin</button>
+                <button type="button" class="pixel-btn small modal-close">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- #13 Wooden Sign Editor Modal -->
+    <div id="signModal" class="modal-overlay hidden">
+        <div class="modal-card narrow">
+            <div class="panel-header">
+                <h3>🪧 Edit Sign</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <input type="text" id="signTextInput" placeholder="e.g. Home Base, Mine Entrance..." maxlength="28" style="padding:8px 10px;border-radius:6px;background:#0f172a;border:1px solid #475569;color:#fff;font-family:inherit;">
+            <div class="death-actions" style="justify-content:flex-end;margin-top:6px;">
+                <button type="button" id="btnSignSave" class="pixel-btn primary small">Save Sign</button>
+                <button type="button" class="pixel-btn small modal-close">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- #13 Bounty Board, Treasure Maps & Shrine Modal [B] -->
+    <div id="bountyModal" class="modal-overlay hidden">
+        <div class="modal-card wide">
+            <div class="panel-header">
+                <h3>📜 Bounty Board &amp; World</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <button type="button" id="btnSpawnTreasure" class="pixel-btn small primary">🗺 Chart Treasure Map X</button>
+                <button type="button" id="btnRollShrine" class="pixel-btn small">🗿 Roll Shrine Blessing</button>
+                <button type="button" id="btnRefreshBounties" class="pixel-btn small">↻ New Bounties</button>
+            </div>
+            <div id="bountyList" class="crafting-list" style="max-height:320px;"></div>
+        </div>
+    </div>
+
+    <!-- #16 Achievements & Lore Scrolls Modal [J] -->
+    <div id="achModal" class="modal-overlay hidden">
+        <div class="modal-card wide">
+            <div class="panel-header">
+                <h3>🏅 Achievements &amp; Lore</h3>
+                <button class="close-btn modal-close">✕</button>
+            </div>
+            <div class="section-label">Milestones</div>
+            <div id="achList" class="boss-grid" style="max-height:240px;"></div>
+            <div class="section-label">Realm Lore Scrolls</div>
+            <div id="loreScrollsList" class="crafting-list" style="max-height:170px;"></div>
+        </div>
+    </div>
+
+    <script src="js/enhancements.js"></script>
+    <script src="js/gameplay_pack.js"></script>
+    <script src="js/expansion_300.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>

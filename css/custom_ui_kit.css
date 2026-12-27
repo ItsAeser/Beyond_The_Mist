@@ -1,0 +1,295 @@
+/* =====================================================================
+   USER CUSTOM UI KIT THEME (100% Toggleable / Undoable via Options!)
+   Scoped strictly to `body.custom-ui-kit`. Removing the class or
+   unchecking "Custom UI Kit" in Options instantly restores default UI.
+   ===================================================================== */
+
+body.custom-ui-kit {
+    --kit-bg: #06151a;
+    --kit-win: #0a1c24;
+    --kit-panel: #0d2e36;
+    --kit-hi: #2aa5b5;
+    --kit-lo: #061f26;
+    --kit-btn: #0d4f5c;
+    --kit-amber: #fcc02e;
+    --kit-teal-txt: #5eead4;
+}
+
+/* Chunky Pixel Windows (Workbenches, Modals, Hand Crafting, Home Card) */
+body.custom-ui-kit .wb-shell,
+body.custom-ui-kit .modal-card,
+body.custom-ui-kit .crafting-drawer,
+body.custom-ui-kit .home-card {
+    background: var(--kit-win) !important;
+    border: 6px solid var(--kit-bg) !important;
+    border-radius: 0 !important;
+    box-shadow:
+        inset 0 0 0 3px var(--accent, var(--kit-amber)),
+        0 20px 52px rgba(0, 0, 0, 0.78) !important;
+    color: #f1f5f9;
+    font-family: system-ui, sans-serif;
+}
+
+/* Signature Ribbon-Cut Title Banner on Top Headers */
+body.custom-ui-kit .modal-card > .panel-header,
+body.custom-ui-kit .crafting-drawer > .panel-header {
+    background: var(--kit-win) !important;
+    border-bottom: 2px solid var(--kit-lo) !important;
+    padding: 14px 18px 10px !important;
+    margin: 0 0 10px 0 !important;
+    box-shadow: none !important;
+}
+body.custom-ui-kit .modal-card > .panel-header h3,
+body.custom-ui-kit .crafting-drawer > .panel-header h3 {
+    display: inline-block;
+    font-family: 'Courier New', monospace !important;
+    font-size: 17px !important;
+    font-style: normal !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.4px !important;
+    color: #1c1917 !important;
+    background: var(--accent, var(--kit-amber));
+    padding: 7px 28px 7px 14px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+    text-shadow: none !important;
+    border-radius: 0;
+}
+
+/* Workbench Top Bar with Per-Station Accent Color */
+body.custom-ui-kit .wb-topbar {
+    background: var(--kit-win) !important;
+    border-bottom: 3px solid var(--kit-lo) !important;
+    box-shadow: none !important;
+    justify-content: flex-start;
+    padding: 12px 18px 8px;
+    height: auto;
+}
+body.custom-ui-kit .wb-tab {
+    font-family: 'Courier New', monospace !important;
+    font-style: normal !important;
+    font-size: 14px;
+    border-radius: 0 !important;
+    transform: none !important;
+    background: var(--kit-btn);
+    color: #f8fafc;
+    border: 2px solid var(--kit-bg);
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.32);
+    padding: 8px 18px;
+}
+body.custom-ui-kit .wb-tab.active {
+    background: var(--accent, var(--kit-amber)) !important;
+    color: #1c1917 !important;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+    padding-right: 26px;
+}
+body.custom-ui-kit .wb-keycap {
+    border-radius: 0;
+    background: var(--kit-bg);
+    border: 2px solid var(--kit-hi);
+    color: var(--accent, var(--kit-amber));
+    font-family: 'Courier New', monospace;
+}
+
+/* Chunky Pixel-Beveled Panels, Cards, Rows & Slots */
+body.custom-ui-kit .wb-row,
+body.custom-ui-kit .recipe-card,
+body.custom-ui-kit .boss-card,
+body.custom-ui-kit .inv-slot,
+body.custom-ui-kit .hotbar-slot,
+body.custom-ui-kit .acc-slot,
+body.custom-ui-kit .wb-ing-item,
+body.custom-ui-kit .wb-ing-box,
+body.custom-ui-kit .wb-info-card,
+body.custom-ui-kit .wb-info-hero,
+body.custom-ui-kit .chest-split > div,
+body.custom-ui-kit .equip-bar,
+body.custom-ui-kit .setting-row {
+    background: var(--kit-panel) !important;
+    border: 2px solid var(--kit-bg) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 2px 2px 0 var(--kit-hi), inset -2px -2px 0 var(--kit-lo) !important;
+    transform: none !important;
+    font-style: normal !important;
+}
+body.custom-ui-kit .wb-row > * { transform: none !important; }
+body.custom-ui-kit .wb-row.active,
+body.custom-ui-kit .hotbar-slot.active,
+body.custom-ui-kit .inv-slot:hover,
+body.custom-ui-kit .recipe-card:hover,
+body.custom-ui-kit .boss-card:hover {
+    outline: 2px solid var(--accent, var(--kit-amber)) !important;
+    outline-offset: -2px;
+    background: #13424d !important;
+    color: #f8fafc !important;
+}
+body.custom-ui-kit .wb-catbtn {
+    border-radius: 0 !important;
+    transform: none !important;
+    background: var(--kit-panel);
+    border: 2px solid var(--kit-bg);
+    box-shadow: inset 1px 1px 0 var(--kit-hi), inset -1px -1px 0 var(--kit-lo);
+}
+body.custom-ui-kit .wb-catbtn.active {
+    background: var(--accent, var(--kit-amber)) !important;
+    color: #1c1917 !important;
+    box-shadow: none !important;
+}
+body.custom-ui-kit .wb-ing-header {
+    background: var(--kit-bg) !important;
+    border-bottom: 2px solid var(--kit-lo);
+}
+body.custom-ui-kit .wb-ing-title {
+    font-family: 'Courier New', monospace;
+    font-style: normal;
+    color: var(--kit-teal-txt);
+}
+body.custom-ui-kit .wb-detail-title {
+    font-family: 'Courier New', monospace;
+    font-style: normal;
+    color: #ffffff;
+}
+body.custom-ui-kit .wb-rarity-pill,
+body.custom-ui-kit .wb-stat-pill,
+body.custom-ui-kit .wb-station-pill {
+    border-radius: 0 !important;
+    transform: none !important;
+    font-family: 'Courier New', monospace;
+    font-style: normal;
+}
+body.custom-ui-kit .wb-footer {
+    background: var(--kit-bg) !important;
+    border-top: 2px solid var(--kit-lo);
+}
+body.custom-ui-kit .wb-detail-sprite {
+    background: var(--kit-panel);
+    border: 2px solid var(--kit-bg);
+    border-radius: 0;
+    box-shadow: inset 2px 2px 0 var(--kit-hi), inset -2px -2px 0 var(--kit-lo);
+}
+
+/* Chunky Pixel Buttons (Base Teal + Primary Amber) */
+body.custom-ui-kit .wb-btn-craft,
+body.custom-ui-kit .pixel-btn.primary,
+body.custom-ui-kit .mc-btn.primary {
+    background: var(--accent, var(--kit-amber)) !important;
+    color: #1c1917 !important;
+    border: 2px solid var(--kit-bg) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.32) !important;
+    font-family: 'Courier New', monospace !important;
+    font-style: normal !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+body.custom-ui-kit .wb-btn-back,
+body.custom-ui-kit .pixel-btn,
+body.custom-ui-kit .btn-secondary,
+body.custom-ui-kit .mc-btn,
+body.custom-ui-kit .close-btn {
+    background: var(--kit-btn) !important;
+    color: #f8fafc !important;
+    border: 2px solid var(--kit-bg) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.32) !important;
+    font-family: 'Courier New', monospace !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+}
+body.custom-ui-kit .wb-btn-craft:disabled {
+    opacity: 0.45 !important;
+}
+body.custom-ui-kit .wb-btn-key {
+    border-radius: 0;
+    font-family: 'Courier New', monospace;
+}
+
+/* Crisp Inputs & Controls */
+body.custom-ui-kit .modal-card input[type="text"],
+body.custom-ui-kit .modal-card select,
+body.custom-ui-kit .home-card input[type="text"],
+body.custom-ui-kit .home-card select {
+    background: var(--kit-bg) !important;
+    color: #ffffff !important;
+    border: 2px solid #167b8b !important;
+    border-radius: 0 !important;
+}
+body.custom-ui-kit input[type="range"],
+body.custom-ui-kit input[type="checkbox"] {
+    accent-color: var(--kit-amber);
+}
+body.custom-ui-kit :focus-visible {
+    outline: 2px solid var(--kit-amber);
+    outline-offset: 2px;
+}
+
+/* Signature Hotbar Dock */
+body.custom-ui-kit .hotbar {
+    background: var(--kit-win) !important;
+    border: 4px solid var(--kit-bg) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 0 0 2px var(--kit-hi), 0 12px 28px rgba(0, 0, 0, 0.72) !important;
+}
+body.custom-ui-kit .selected-item-label {
+    background: var(--kit-bg) !important;
+    border: 2px solid var(--kit-amber) !important;
+    border-radius: 0 !important;
+    font-family: 'Courier New', monospace;
+}
+
+/* Signature Wooden Sign Editor Modal (#signModal) */
+body.custom-ui-kit #signModal .modal-card {
+    background: #92552a !important;
+    border: 8px solid #4a2a14 !important;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8) !important;
+    padding-bottom: 20px !important;
+}
+body.custom-ui-kit #signModal .panel-header {
+    background: transparent !important;
+    border-bottom: 2px solid #4a2a14 !important;
+}
+body.custom-ui-kit #signModal .panel-header h3 {
+    background: #4a2a14 !important;
+    color: #fef3c7 !important;
+}
+body.custom-ui-kit #signModal input[type="text"] {
+    background: #6b3d1e !important;
+    border: 2px solid #3a1f0d !important;
+    color: #fef3c7 !important;
+    font-family: 'Courier New', monospace !important;
+    font-weight: 700;
+}
+
+/* Undoable Kit Banner Chip styling */
+body.custom-ui-kit .world-status {
+    background: var(--kit-win) !important;
+    border: 2px solid var(--kit-bg) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 2px 2px 0 var(--kit-hi), inset -2px -2px 0 var(--kit-lo) !important;
+    font-family: 'Courier New', monospace;
+}
+body.custom-ui-kit .goal-tracker {
+    background: var(--kit-panel) !important;
+    border: 2px solid var(--kit-amber) !important;
+    border-radius: 0 !important;
+    font-family: 'Courier New', monospace;
+}
+body.custom-ui-kit .minimap-frame {
+    background: var(--kit-bg) !important;
+    border: 4px solid var(--kit-bg) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 0 0 2px var(--kit-amber), 0 12px 28px rgba(0, 0, 0, 0.65) !important;
+}
+body.custom-ui-kit #minimapCanvas { border-radius: 0 !important; }
+body.custom-ui-kit .icon-btn {
+    border-radius: 0 !important;
+    background: var(--kit-btn) !important;
+    border: 2px solid var(--kit-bg) !important;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35) !important;
+}
+body.custom-ui-kit .toast {
+    background: var(--kit-win) !important;
+    border: 2px solid var(--kit-bg) !important;
+    border-left: 5px solid var(--kit-amber) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 0 0 1px var(--kit-hi) !important;
+}

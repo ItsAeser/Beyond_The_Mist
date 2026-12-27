@@ -1,0 +1,19 @@
+# Build outputs
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+*.pyo
+
+# Backups & temp files
+.jarvis_backup/
+*.tmp
+
+# Local player saves (keep folder structure)
+data/saves/*.json
+!data/saves/.gitkeep
+
+# OS files
+Thumbs.db
+.DS_Store

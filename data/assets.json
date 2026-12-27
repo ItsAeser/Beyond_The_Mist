@@ -1,0 +1,1330 @@
+{
+  "basePath": "assets",
+  "sheets": {
+    "floors": "Environment/Tilesets/Floors_Tiles.png",
+    "water": "Environment/Tilesets/Water_tiles.png",
+    "wallTiles": "Environment/Tilesets/Wall_Tiles.png",
+    "wallVariations": "Environment/Tilesets/Wall_Variations.png",
+    "roofs": "Environment/Structures/Buildings/Roofs.png",
+    "dungeonTiles": "Environment/Tilesets/Dungeon_Tiles.png",
+    "rocks": "Environment/Props/Static/Rocks.png",
+    "resources": "Environment/Props/Static/Resources.png",
+    "vegetation": "Environment/Props/Static/Vegetation.png",
+    "tools": "Environment/Props/Static/Tools.png",
+    "farm": "Environment/Props/Static/Farm.png",
+    "meat": "Environment/Props/Static/Meat.png",
+    "furniture": "Environment/Props/Static/Furniture.png",
+    "esoteric": "Environment/Props/Static/Esoteric.png",
+    "dungeonProps": "Environment/Props/Static/Dungeon_Props.png",
+    "interiorProps": "Environment/Structures/Buildings/Interior/Interior_Props_01.png",
+    "treesOak": "Environment/Props/Static/Trees/Model_01/Size_03.png",
+    "treesPine": "Environment/Props/Static/Trees/Model_02/Size_03.png",
+    "treesTall": "Environment/Props/Static/Trees/Model_03/Size_03.png",
+    "workbench": "Environment/Structures/Stations/Workbench/Workbench.png",
+    "furnace": "Environment/Structures/Stations/Furnace/Furnace.png",
+    "anvil": "Environment/Structures/Stations/Anvil/Anvil.png",
+    "bonfire": "Environment/Structures/Stations/Bonfire/Bonfire.png",
+    "fireAnim": "Environment/Structures/Stations/Bonfire/Fire_01-Sheet.png",
+    "woodWeapons": "Weapons/Wood/Wood.png",
+    "boneWeapons": "Weapons/Bone/Bone.png",
+    "knightIdle": "Entities/Npc's/Knight/Idle/Idle-Sheet.png",
+    "knightRun": "Entities/Npc's/Knight/Run/Run-Sheet.png",
+    "knightDeath": "Entities/Npc's/Knight/Death/Death-Sheet.png",
+    "rogueIdle": "Entities/Npc's/Rogue/Idle/Idle-Sheet.png",
+    "rogueRun": "Entities/Npc's/Rogue/Run/Run-Sheet.png",
+    "rogueDeath": "Entities/Npc's/Rogue/Death/Death-Sheet.png",
+    "wizardIdle": "Entities/Npc's/Wizzard/Idle/Idle-Sheet.png",
+    "wizardRun": "Entities/Npc's/Wizzard/Run/Run-Sheet.png",
+    "wizardDeath": "Entities/Npc's/Wizzard/Death/Death-Sheet.png",
+    "citizenIdle": "Entities/Npc's/Citizen_F/Peasant_A/Idle/Idle-Sheet.png",
+    "citizenWalk": "Entities/Npc's/Citizen_F/Peasant_A/Walk/Walk-Sheet.png",
+    "orcIdle": "Entities/Mobs/Orc Crew/Orc/Idle/Idle-Sheet.png",
+    "orcRun": "Entities/Mobs/Orc Crew/Orc/Run/Run-Sheet.png",
+    "orcDeath": "Entities/Mobs/Orc Crew/Orc/Death/Death-Sheet.png",
+    "orcRogueIdle": "Entities/Mobs/Orc Crew/Orc - Rogue/Idle/Idle-Sheet.png",
+    "orcRogueRun": "Entities/Mobs/Orc Crew/Orc - Rogue/Run/Run-Sheet.png",
+    "orcRogueDeath": "Entities/Mobs/Orc Crew/Orc - Rogue/Death/Death-Sheet.png",
+    "orcWarriorIdle": "Entities/Mobs/Orc Crew/Orc - Warrior/Idle/Idle-Sheet.png",
+    "orcWarriorRun": "Entities/Mobs/Orc Crew/Orc - Warrior/Run/Run-Sheet.png",
+    "orcWarriorDeath": "Entities/Mobs/Orc Crew/Orc - Warrior/Death/Death-Sheet.png",
+    "orcShamanIdle": "Entities/Mobs/Orc Crew/Orc - Shaman/Idle/Idle-Sheet.png",
+    "orcShamanRun": "Entities/Mobs/Orc Crew/Orc - Shaman/Run/Run-Sheet.png",
+    "orcShamanDeath": "Entities/Mobs/Orc Crew/Orc - Shaman/Death/Death-Sheet.png",
+    "skelIdle": "Entities/Mobs/Skeleton Crew/Skeleton - Base/Idle/Idle-Sheet.png",
+    "skelRun": "Entities/Mobs/Skeleton Crew/Skeleton - Base/Run/Run-Sheet.png",
+    "skelDeath": "Entities/Mobs/Skeleton Crew/Skeleton - Base/Death/Death-Sheet.png",
+    "skelWarriorIdle": "Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Idle/Idle-Sheet.png",
+    "skelWarriorRun": "Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Run/Run-Sheet.png",
+    "skelWarriorDeath": "Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Death/Death-Sheet.png",
+    "skelRogueIdle": "Entities/Mobs/Skeleton Crew/Skeleton - Rogue/Idle/Idle-Sheet.png",
+    "skelRogueRun": "Entities/Mobs/Skeleton Crew/Skeleton - Rogue/Run/Run-Sheet.png",
+    "skelRogueDeath": "Entities/Mobs/Skeleton Crew/Skeleton - Rogue/Death/Death-Sheet.png",
+    "skelMageIdle": "Entities/Mobs/Skeleton Crew/Skeleton - Mage/Idle/Idle-Sheet.png",
+    "skelMageRun": "Entities/Mobs/Skeleton Crew/Skeleton - Mage/Run/Run-Sheet.png",
+    "skelMageDeath": "Entities/Mobs/Skeleton Crew/Skeleton - Mage/Death/Death-Sheet.png"
+  },
+  "sprites": {
+    "tile_grass_0": {
+      "sheet": "floors",
+      "x": 16,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_grass_1": {
+      "sheet": "floors",
+      "x": 32,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_grass_2": {
+      "sheet": "floors",
+      "x": 48,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_grass_dark": {
+      "sheet": "floors",
+      "x": 16,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_stone_0": {
+      "sheet": "floors",
+      "x": 96,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_stone_1": {
+      "sheet": "floors",
+      "x": 112,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_stone_2": {
+      "sheet": "floors",
+      "x": 128,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_dirt_0": {
+      "sheet": "floors",
+      "x": 176,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_dirt_1": {
+      "sheet": "floors",
+      "x": 192,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_dirt_2": {
+      "sheet": "floors",
+      "x": 208,
+      "y": 160,
+      "w": 16,
+      "h": 16
+    },
+    "tile_dirt_dark": {
+      "sheet": "floors",
+      "x": 176,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_brick_0": {
+      "sheet": "floors",
+      "x": 256,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "tile_brick_1": {
+      "sheet": "floors",
+      "x": 272,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "tile_brick_2": {
+      "sheet": "floors",
+      "x": 288,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "tile_snow_0": {
+      "sheet": "floors",
+      "x": 16,
+      "y": 224,
+      "w": 16,
+      "h": 16
+    },
+    "tile_snow_1": {
+      "sheet": "floors",
+      "x": 32,
+      "y": 224,
+      "w": 16,
+      "h": 16
+    },
+    "tile_snow_2": {
+      "sheet": "floors",
+      "x": 48,
+      "y": 224,
+      "w": 16,
+      "h": 16
+    },
+    "tile_sand_0": {
+      "sheet": "floors",
+      "x": 96,
+      "y": 224,
+      "w": 16,
+      "h": 16
+    },
+    "tile_sand_1": {
+      "sheet": "floors",
+      "x": 112,
+      "y": 224,
+      "w": 16,
+      "h": 16
+    },
+    "tile_sand_2": {
+      "sheet": "floors",
+      "x": 128,
+      "y": 224,
+      "w": 16,
+      "h": 16
+    },
+    "tile_water_0": {
+      "sheet": "water",
+      "x": 16,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_water_1": {
+      "sheet": "water",
+      "x": 32,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_water_2": {
+      "sheet": "water",
+      "x": 48,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_deep_water_0": {
+      "sheet": "water",
+      "x": 80,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_deep_water_1": {
+      "sheet": "water",
+      "x": 96,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_deep_water_2": {
+      "sheet": "water",
+      "x": 112,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_dungeon_0": {
+      "sheet": "dungeonTiles",
+      "x": 64,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "tile_dungeon_1": {
+      "sheet": "dungeonTiles",
+      "x": 80,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "tile_wood_floor": {
+      "sheet": "dungeonTiles",
+      "x": 240,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "tile_wood_bridge": {
+      "sheet": "dungeonTiles",
+      "x": 224,
+      "y": 64,
+      "w": 16,
+      "h": 16
+    },
+    "tile_wall_dirt": {
+      "sheet": "wallTiles",
+      "x": 32,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    "tile_wall_stone": {
+      "sheet": "wallTiles",
+      "x": 128,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    "tile_wall_dark": {
+      "sheet": "wallTiles",
+      "x": 224,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    "tile_wall_front_dirt": {
+      "sheet": "wallTiles",
+      "x": 16,
+      "y": 256,
+      "w": 32,
+      "h": 48
+    },
+    "tile_wall_front_stone": {
+      "sheet": "wallTiles",
+      "x": 112,
+      "y": 256,
+      "w": 32,
+      "h": 48
+    },
+    "tile_wall_front_dark": {
+      "sheet": "wallTiles",
+      "x": 208,
+      "y": 256,
+      "w": 32,
+      "h": 48
+    },
+    "cliff_dirt": {
+      "sheet": "wallTiles",
+      "x": 0,
+      "y": 272,
+      "w": 48,
+      "h": 32
+    },
+    "cliff_stone": {
+      "sheet": "wallTiles",
+      "x": 96,
+      "y": 272,
+      "w": 48,
+      "h": 32
+    },
+    "cliff_dark": {
+      "sheet": "wallTiles",
+      "x": 192,
+      "y": 272,
+      "w": 48,
+      "h": 32
+    },
+    "cliff_cap_dirt": {
+      "sheet": "wallTiles",
+      "x": 32,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "cliff_cap_stone": {
+      "sheet": "wallTiles",
+      "x": 128,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "cliff_cap_dark": {
+      "sheet": "wallTiles",
+      "x": 224,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "mine_arch_dirt": {
+      "sheet": "wallVariations",
+      "x": 176,
+      "y": 84,
+      "w": 80,
+      "h": 76
+    },
+    "mine_arch_stone": {
+      "sheet": "wallVariations",
+      "x": 176,
+      "y": 244,
+      "w": 80,
+      "h": 76
+    },
+    "mine_arch_dark": {
+      "sheet": "wallVariations",
+      "x": 176,
+      "y": 404,
+      "w": 80,
+      "h": 76
+    },
+    "roof_wood": {
+      "sheet": "roofs",
+      "x": 32,
+      "y": 160,
+      "w": 64,
+      "h": 48
+    },
+    "roof_teal": {
+      "sheet": "roofs",
+      "x": 160,
+      "y": 160,
+      "w": 64,
+      "h": 48
+    },
+    "water_edge_lip": {
+      "sheet": "floors",
+      "x": 176,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_grass_edge_bot": {
+      "sheet": "floors",
+      "x": 16,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_snow_edge_bot": {
+      "sheet": "floors",
+      "x": 16,
+      "y": 384,
+      "w": 16,
+      "h": 16
+    },
+    "tile_sand_edge_bot": {
+      "sheet": "floors",
+      "x": 96,
+      "y": 384,
+      "w": 16,
+      "h": 16
+    },
+    "tile_stone_edge_bot": {
+      "sheet": "floors",
+      "x": 96,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tile_dirt_edge_bot": {
+      "sheet": "floors",
+      "x": 176,
+      "y": 176,
+      "w": 16,
+      "h": 16
+    },
+    "tree_oak": {
+      "sheet": "treesOak",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 96
+    },
+    "tree_oak_yellow": {
+      "sheet": "treesOak",
+      "x": 48,
+      "y": 0,
+      "w": 48,
+      "h": 96
+    },
+    "tree_dead_oak": {
+      "sheet": "treesOak",
+      "x": 96,
+      "y": 0,
+      "w": 48,
+      "h": 96
+    },
+    "tree_snow": {
+      "sheet": "treesOak",
+      "x": 144,
+      "y": 0,
+      "w": 48,
+      "h": 96
+    },
+    "tree_autumn": {
+      "sheet": "treesOak",
+      "x": 0,
+      "y": 96,
+      "w": 48,
+      "h": 96
+    },
+    "tree_autumn_gold": {
+      "sheet": "treesOak",
+      "x": 48,
+      "y": 96,
+      "w": 48,
+      "h": 96
+    },
+    "tree_pine_dark": {
+      "sheet": "treesPine",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 80
+    },
+    "tree_pine": {
+      "sheet": "treesPine",
+      "x": 48,
+      "y": 0,
+      "w": 48,
+      "h": 80
+    },
+    "tree_pine_dead": {
+      "sheet": "treesPine",
+      "x": 96,
+      "y": 0,
+      "w": 48,
+      "h": 80
+    },
+    "tree_pine_green": {
+      "sheet": "treesPine",
+      "x": 0,
+      "y": 80,
+      "w": 48,
+      "h": 80
+    },
+    "tree_tall_green": {
+      "sheet": "treesTall",
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 144
+    },
+    "tree_tall_autumn": {
+      "sheet": "treesTall",
+      "x": 64,
+      "y": 144,
+      "w": 64,
+      "h": 144
+    },
+    "tree_stump": {
+      "sheet": "treesOak",
+      "x": 192,
+      "y": 8,
+      "w": 16,
+      "h": 26
+    },
+    "rock_stone_lg": {
+      "sheet": "rocks",
+      "x": 98,
+      "y": 19,
+      "w": 28,
+      "h": 43
+    },
+    "rock_stone_md": {
+      "sheet": "rocks",
+      "x": 131,
+      "y": 19,
+      "w": 26,
+      "h": 27
+    },
+    "rock_stone_sm": {
+      "sheet": "rocks",
+      "x": 176,
+      "y": 17,
+      "w": 16,
+      "h": 14
+    },
+    "rock_dirt_lg": {
+      "sheet": "rocks",
+      "x": 2,
+      "y": 19,
+      "w": 28,
+      "h": 43
+    },
+    "rock_dirt_md": {
+      "sheet": "rocks",
+      "x": 35,
+      "y": 19,
+      "w": 26,
+      "h": 27
+    },
+    "rock_dark_lg": {
+      "sheet": "rocks",
+      "x": 2,
+      "y": 115,
+      "w": 28,
+      "h": 43
+    },
+    "rock_dark_md": {
+      "sheet": "rocks",
+      "x": 35,
+      "y": 115,
+      "w": 26,
+      "h": 27
+    },
+    "ore_copper_nugget": {
+      "sheet": "rocks",
+      "x": 100,
+      "y": 117,
+      "w": 9,
+      "h": 8
+    },
+    "ore_iron_nugget": {
+      "sheet": "rocks",
+      "x": 100,
+      "y": 149,
+      "w": 9,
+      "h": 8
+    },
+    "ore_gold_nugget": {
+      "sheet": "rocks",
+      "x": 100,
+      "y": 181,
+      "w": 9,
+      "h": 8
+    },
+    "crystal_spire_lg": {
+      "sheet": "rocks",
+      "x": 145,
+      "y": 278,
+      "w": 14,
+      "h": 26
+    },
+    "crystal_spire_md": {
+      "sheet": "rocks",
+      "x": 162,
+      "y": 288,
+      "w": 12,
+      "h": 16
+    },
+    "crystal_spire_sm": {
+      "sheet": "rocks",
+      "x": 177,
+      "y": 288,
+      "w": 14,
+      "h": 16
+    },
+    "bush_green": {
+      "sheet": "vegetation",
+      "x": 2,
+      "y": 5,
+      "w": 29,
+      "h": 27
+    },
+    "bush_yellow": {
+      "sheet": "vegetation",
+      "x": 50,
+      "y": 5,
+      "w": 29,
+      "h": 27
+    },
+    "bush_autumn": {
+      "sheet": "vegetation",
+      "x": 98,
+      "y": 5,
+      "w": 29,
+      "h": 27
+    },
+    "bush_orange": {
+      "sheet": "vegetation",
+      "x": 146,
+      "y": 5,
+      "w": 29,
+      "h": 27
+    },
+    "fern_green": {
+      "sheet": "vegetation",
+      "x": 112,
+      "y": 160,
+      "w": 16,
+      "h": 22
+    },
+    "flower_red": {
+      "sheet": "vegetation",
+      "x": 49,
+      "y": 369,
+      "w": 14,
+      "h": 14
+    },
+    "flower_white": {
+      "sheet": "vegetation",
+      "x": 49,
+      "y": 385,
+      "w": 14,
+      "h": 14
+    },
+    "flower_blue": {
+      "sheet": "vegetation",
+      "x": 49,
+      "y": 401,
+      "w": 14,
+      "h": 14
+    },
+    "flower_yellow": {
+      "sheet": "vegetation",
+      "x": 49,
+      "y": 417,
+      "w": 14,
+      "h": 14
+    },
+    "mushroom_brown": {
+      "sheet": "vegetation",
+      "x": 49,
+      "y": 338,
+      "w": 14,
+      "h": 14
+    },
+    "mushroom_red": {
+      "sheet": "vegetation",
+      "x": 3,
+      "y": 353,
+      "w": 11,
+      "h": 14
+    },
+    "mushroom_blue": {
+      "sheet": "vegetation",
+      "x": 19,
+      "y": 353,
+      "w": 11,
+      "h": 14
+    },
+    "coal_pile": {
+      "sheet": "resources",
+      "x": 8,
+      "y": 16,
+      "w": 36,
+      "h": 24
+    },
+    "coal_item": {
+      "sheet": "resources",
+      "x": 49,
+      "y": 17,
+      "w": 14,
+      "h": 11
+    },
+    "wood_log": {
+      "sheet": "tools",
+      "x": 16,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "wood_plank": {
+      "sheet": "resources",
+      "x": 16,
+      "y": 83,
+      "w": 32,
+      "h": 10
+    },
+    "coin_gold": {
+      "sheet": "resources",
+      "x": 99,
+      "y": 18,
+      "w": 10,
+      "h": 11
+    },
+    "key_gold": {
+      "sheet": "resources",
+      "x": 96,
+      "y": 34,
+      "w": 16,
+      "h": 10
+    },
+    "crate_empty": {
+      "sheet": "resources",
+      "x": 0,
+      "y": 152,
+      "w": 16,
+      "h": 16
+    },
+    "crate_coal": {
+      "sheet": "resources",
+      "x": 16,
+      "y": 152,
+      "w": 16,
+      "h": 16
+    },
+    "crop_carrot_1": {
+      "sheet": "farm",
+      "x": 34,
+      "y": 16,
+      "w": 12,
+      "h": 16
+    },
+    "crop_carrot_2": {
+      "sheet": "farm",
+      "x": 66,
+      "y": 14,
+      "w": 14,
+      "h": 18
+    },
+    "crop_carrot_3": {
+      "sheet": "farm",
+      "x": 82,
+      "y": 12,
+      "w": 14,
+      "h": 20
+    },
+    "item_carrot": {
+      "sheet": "farm",
+      "x": 128,
+      "y": 14,
+      "w": 16,
+      "h": 18
+    },
+    "item_carrot_seed": {
+      "sheet": "farm",
+      "x": 0,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "item_berry_seed": {
+      "sheet": "farm",
+      "x": 0,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    "item_beet": {
+      "sheet": "farm",
+      "x": 128,
+      "y": 46,
+      "w": 16,
+      "h": 18
+    },
+    "food_meat_raw": {
+      "sheet": "meat",
+      "x": 16,
+      "y": 64,
+      "w": 16,
+      "h": 18
+    },
+    "food_meat_cooked": {
+      "sheet": "meat",
+      "x": 32,
+      "y": 64,
+      "w": 22,
+      "h": 18
+    },
+    "food_bread": {
+      "sheet": "meat",
+      "x": 96,
+      "y": 2,
+      "w": 16,
+      "h": 14
+    },
+    "food_berries": {
+      "sheet": "meat",
+      "x": 64,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    "potion_red": {
+      "sheet": "interiorProps",
+      "x": 496,
+      "y": 318,
+      "w": 10,
+      "h": 16
+    },
+    "potion_green": {
+      "sheet": "interiorProps",
+      "x": 496,
+      "y": 334,
+      "w": 10,
+      "h": 16
+    },
+    "potion_purple": {
+      "sheet": "interiorProps",
+      "x": 496,
+      "y": 350,
+      "w": 10,
+      "h": 16
+    },
+    "potion_mana": {
+      "sheet": "esoteric",
+      "x": 3,
+      "y": 33,
+      "w": 11,
+      "h": 15
+    },
+    "potion_health": {
+      "sheet": "esoteric",
+      "x": 3,
+      "y": 17,
+      "w": 11,
+      "h": 15
+    },
+    "station_workbench": {
+      "sheet": "workbench",
+      "x": 0,
+      "y": 80,
+      "w": 32,
+      "h": 32
+    },
+    "station_furnace": {
+      "sheet": "furnace",
+      "x": 0,
+      "y": 18,
+      "w": 32,
+      "h": 46
+    },
+    "station_furnace_brick": {
+      "sheet": "furnace",
+      "x": 0,
+      "y": 82,
+      "w": 32,
+      "h": 46
+    },
+    "station_anvil": {
+      "sheet": "anvil",
+      "x": 4,
+      "y": 34,
+      "w": 56,
+      "h": 38
+    },
+    "station_bonfire": {
+      "sheet": "bonfire",
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    "station_chest": {
+      "sheet": "interiorProps",
+      "x": 146,
+      "y": 75,
+      "w": 28,
+      "h": 22
+    },
+    "station_bed": {
+      "sheet": "interiorProps",
+      "x": 1,
+      "y": 293,
+      "w": 30,
+      "h": 54
+    },
+    "station_door": {
+      "sheet": "interiorProps",
+      "x": 230,
+      "y": 210,
+      "w": 36,
+      "h": 46
+    },
+    "prop_fence": {
+      "sheet": "furniture",
+      "x": 65,
+      "y": 276,
+      "w": 30,
+      "h": 20
+    },
+    "prop_torch": {
+      "sheet": "bonfire",
+      "x": 0,
+      "y": 128,
+      "w": 32,
+      "h": 32
+    },
+    "prop_altar": {
+      "sheet": "dungeonProps",
+      "x": 97,
+      "y": 1,
+      "w": 14,
+      "h": 21
+    },
+    "wpn_wood_sword": {
+      "sheet": "woodWeapons",
+      "x": 0,
+      "y": 2,
+      "w": 16,
+      "h": 46
+    },
+    "wpn_wood_axe": {
+      "sheet": "woodWeapons",
+      "x": 48,
+      "y": 18,
+      "w": 16,
+      "h": 28
+    },
+    "wpn_wood_pickaxe": {
+      "sheet": "woodWeapons",
+      "x": 0,
+      "y": 50,
+      "w": 16,
+      "h": 28
+    },
+    "wpn_wood_bow": {
+      "sheet": "woodWeapons",
+      "x": 50,
+      "y": 48,
+      "w": 14,
+      "h": 32
+    },
+    "wpn_wood_staff": {
+      "sheet": "woodWeapons",
+      "x": 81,
+      "y": 2,
+      "w": 29,
+      "h": 12
+    },
+    "wpn_wood_shield": {
+      "sheet": "woodWeapons",
+      "x": 145,
+      "y": 0,
+      "w": 14,
+      "h": 16
+    },
+    "wpn_bone_sword": {
+      "sheet": "boneWeapons",
+      "x": 0,
+      "y": 1,
+      "w": 16,
+      "h": 47
+    },
+    "wpn_bone_axe": {
+      "sheet": "boneWeapons",
+      "x": 48,
+      "y": 17,
+      "w": 16,
+      "h": 30
+    },
+    "wpn_bone_pickaxe": {
+      "sheet": "boneWeapons",
+      "x": 32,
+      "y": 49,
+      "w": 16,
+      "h": 31
+    },
+    "wpn_bone_bow": {
+      "sheet": "boneWeapons",
+      "x": 49,
+      "y": 48,
+      "w": 14,
+      "h": 32
+    },
+    "wpn_bone_staff": {
+      "sheet": "boneWeapons",
+      "x": 80,
+      "y": 1,
+      "w": 28,
+      "h": 14
+    },
+    "icon_sword_iron": {
+      "sheet": "interiorProps",
+      "x": 100,
+      "y": 261,
+      "w": 26,
+      "h": 9
+    },
+    "icon_axe_iron": {
+      "sheet": "interiorProps",
+      "x": 131,
+      "y": 262,
+      "w": 26,
+      "h": 10
+    },
+    "icon_anvil_sm": {
+      "sheet": "tools",
+      "x": 16,
+      "y": 192,
+      "w": 16,
+      "h": 16
+    },
+    "icon_arrow": {
+      "sheet": "woodWeapons",
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "icon_book": {
+      "sheet": "woodWeapons",
+      "x": 48,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "icon_hammer": {
+      "sheet": "tools",
+      "x": 48,
+      "y": 112,
+      "w": 16,
+      "h": 16
+    },
+    "icon_bone": {
+      "sheet": "boneWeapons",
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "icon_stone_chunk": {
+      "sheet": "tools",
+      "x": 16,
+      "y": 112,
+      "w": 16,
+      "h": 16
+    },
+    "cliff_var_dirt": {
+      "sheet": "wallVariations",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 32
+    },
+    "cliff_var_stone": {
+      "sheet": "wallVariations",
+      "x": 0,
+      "y": 160,
+      "w": 48,
+      "h": 32
+    },
+    "cliff_var_dark": {
+      "sheet": "wallVariations",
+      "x": 0,
+      "y": 320,
+      "w": 48,
+      "h": 32
+    },
+    "cliff_vine_dirt": {
+      "sheet": "wallVariations",
+      "x": 0,
+      "y": 112,
+      "w": 48,
+      "h": 32
+    },
+    "cliff_vine_stone": {
+      "sheet": "wallVariations",
+      "x": 0,
+      "y": 272,
+      "w": 48,
+      "h": 32
+    },
+    "cliff_vine_dark": {
+      "sheet": "wallVariations",
+      "x": 0,
+      "y": 432,
+      "w": 48,
+      "h": 32
+    }
+  },
+  "animations": {
+    "fire": {
+      "sheet": "fireAnim",
+      "frameW": 32,
+      "frameH": 48,
+      "frames": 4,
+      "fps": 8
+    },
+    "knight_idle": {
+      "sheet": "knightIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "knight_run": {
+      "sheet": "knightRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 10
+    },
+    "knight_death": {
+      "sheet": "knightDeath",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 9,
+      "fps": 8
+    },
+    "rogue_idle": {
+      "sheet": "rogueIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "rogue_run": {
+      "sheet": "rogueRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 10
+    },
+    "rogue_death": {
+      "sheet": "rogueDeath",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 12,
+      "fps": 10
+    },
+    "wizard_idle": {
+      "sheet": "wizardIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "wizard_run": {
+      "sheet": "wizardRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 10
+    },
+    "wizard_death": {
+      "sheet": "wizardDeath",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 12,
+      "fps": 10
+    },
+    "citizen_idle": {
+      "sheet": "citizenIdle",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 4,
+      "fps": 5
+    },
+    "citizen_run": {
+      "sheet": "citizenWalk",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 7
+    },
+    "orc_idle": {
+      "sheet": "orcIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "orc_run": {
+      "sheet": "orcRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 9
+    },
+    "orc_death": {
+      "sheet": "orcDeath",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 8
+    },
+    "orc_rogue_idle": {
+      "sheet": "orcRogueIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "orc_rogue_run": {
+      "sheet": "orcRogueRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 10
+    },
+    "orc_warrior_idle": {
+      "sheet": "orcWarriorIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "orc_warrior_run": {
+      "sheet": "orcWarriorRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 9
+    },
+    "orc_shaman_idle": {
+      "sheet": "orcShamanIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "orc_shaman_run": {
+      "sheet": "orcShamanRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 8
+    },
+    "skel_idle": {
+      "sheet": "skelIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 5
+    },
+    "skel_run": {
+      "sheet": "skelRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 9
+    },
+    "skel_warrior_idle": {
+      "sheet": "skelWarriorIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 5
+    },
+    "skel_warrior_run": {
+      "sheet": "skelWarriorRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 9
+    },
+    "skel_rogue_idle": {
+      "sheet": "skelRogueIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "skel_rogue_run": {
+      "sheet": "skelRogueRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 10
+    },
+    "skel_mage_idle": {
+      "sheet": "skelMageIdle",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4,
+      "fps": 6
+    },
+    "skel_mage_run": {
+      "sheet": "skelMageRun",
+      "frameW": 64,
+      "frameH": 64,
+      "frames": 6,
+      "fps": 8
+    }
+  }
+}

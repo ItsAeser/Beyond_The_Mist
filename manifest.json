@@ -1,0 +1,9 @@
+{
+  "name": "PixelCraft Realms",
+  "short_name": "PixelCraft",
+  "description": "2D top-down 2.5D pixel-art survival sandbox adventure.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090e1a",
+  "theme_color": "#0f172a"
+}

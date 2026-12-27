@@ -1,0 +1,670 @@
+{
+  "meadow": {
+    "name": "Emerald Meadow",
+    "subtitle": "Tier 1 \u00b7 Safe Starter Plains \u00b7 Ores: Coal, Copper",
+    "tier": 1,
+    "hpMult": 1.0,
+    "dmgMult": 1.0,
+    "xpMult": 1.0,
+    "color": "#3d8b1e",
+    "edgeColor": "#2d6a14",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_grass_edge_bot",
+    "ambient": "pollen",
+    "ambientColor": "#fef08a",
+    "groundSprites": [
+      "tile_grass_0",
+      "tile_grass_1",
+      "tile_grass_2"
+    ],
+    "treeChance": 0.015,
+    "trees": [
+      "tree_oak",
+      "tree_oak_yellow"
+    ],
+    "rockChance": 0.015,
+    "ores": [
+      "rock_sm",
+      "rock",
+      "coal_node",
+      "copper_node"
+    ],
+    "bushChance": 0.025,
+    "flowerChance": 0.045,
+    "dayMobs": [
+      "orc"
+    ],
+    "nightMobs": [
+      "skeleton",
+      "orc_rogue"
+    ]
+  },
+  "forest": {
+    "name": "Ancient Forest",
+    "subtitle": "Tier 2 \u00b7 Moderate \u00b7 Ores: Copper, Iron",
+    "tier": 2,
+    "hpMult": 1.25,
+    "dmgMult": 1.15,
+    "xpMult": 1.25,
+    "color": "#235c14",
+    "edgeColor": "#173f0d",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_grass_edge_bot",
+    "ambient": "firefly",
+    "ambientColor": "#bef264",
+    "groundSprites": [
+      "tile_grass_1",
+      "tile_grass_dark",
+      "tile_grass_0"
+    ],
+    "treeChance": 0.05,
+    "trees": [
+      "tree_oak",
+      "tree_pine_green",
+      "tree_tall_green"
+    ],
+    "rockChance": 0.018,
+    "ores": [
+      "coal_node",
+      "copper_node",
+      "copper_node",
+      "iron_node"
+    ],
+    "bushChance": 0.036,
+    "flowerChance": 0.03,
+    "dayMobs": [
+      "orc",
+      "orc_warrior"
+    ],
+    "nightMobs": [
+      "skeleton",
+      "skel_rogue",
+      "orc_shaman"
+    ]
+  },
+  "autumn": {
+    "name": "Amber Woods",
+    "subtitle": "Tier 3 \u00b7 Challenging \u00b7 Ores: Iron, Marble, Gold",
+    "tier": 3,
+    "hpMult": 1.5,
+    "dmgMult": 1.3,
+    "xpMult": 1.5,
+    "color": "#a45a28",
+    "edgeColor": "#7c3f18",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_dirt_edge_bot",
+    "ambient": "leaf",
+    "ambientColor": "#fb923c",
+    "groundSprites": [
+      "tile_grass_2",
+      "tile_dirt_0",
+      "tile_grass_1"
+    ],
+    "treeChance": 0.04,
+    "trees": [
+      "tree_autumn",
+      "tree_autumn_gold",
+      "tree_tall_autumn"
+    ],
+    "rockChance": 0.02,
+    "ores": [
+      "copper_node",
+      "iron_node",
+      "marble_node",
+      "gold_node"
+    ],
+    "bushChance": 0.03,
+    "flowerChance": 0.024,
+    "dayMobs": [
+      "orc_rogue",
+      "orc_warrior"
+    ],
+    "nightMobs": [
+      "skel_warrior",
+      "orc_shaman"
+    ]
+  },
+  "jungle": {
+    "name": "Verdant Jungle",
+    "subtitle": "Tier 4 \u00b7 Dangerous \u00b7 Ores: Gold, Amber, Iron",
+    "tier": 4,
+    "hpMult": 1.8,
+    "dmgMult": 1.45,
+    "xpMult": 1.8,
+    "color": "#15803d",
+    "edgeColor": "#14532d",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_grass_edge_bot",
+    "ambient": "firefly",
+    "ambientColor": "#86efac",
+    "groundSprites": [
+      "tile_grass_dark",
+      "tile_grass_0",
+      "tile_grass_1"
+    ],
+    "treeChance": 0.03,
+    "trees": [
+      "tree_tall_green",
+      "tree_pine_green",
+      "tree_oak"
+    ],
+    "rockChance": 0.022,
+    "ores": [
+      "iron_node",
+      "gold_node",
+      "amber_node",
+      "gold_node"
+    ],
+    "bushChance": 0.048,
+    "flowerChance": 0.042,
+    "dayMobs": [
+      "orc_rogue",
+      "creeper_imp"
+    ],
+    "nightMobs": [
+      "orc_shaman",
+      "skel_rogue",
+      "creeper_imp"
+    ]
+  },
+  "lost_isles": {
+    "name": "Sunken Atolls",
+    "subtitle": "Tier 5 \u00b7 Hazardous \u00b7 Ores: Gold, Sunstone, Crystal",
+    "tier": 5,
+    "hpMult": 2.1,
+    "dmgMult": 1.6,
+    "xpMult": 2.1,
+    "color": "#0d9488",
+    "edgeColor": "#115e59",
+    "cliff": "cliff_stone",
+    "cliffEdge": "tile_grass_edge_bot",
+    "ambient": "firefly",
+    "ambientColor": "#5eead4",
+    "groundSprites": [
+      "tile_grass_0",
+      "tile_sand_1",
+      "tile_grass_1"
+    ],
+    "treeChance": 0.04,
+    "trees": [
+      "tree_tall_green",
+      "tree_oak_yellow",
+      "tree_pine_green"
+    ],
+    "rockChance": 0.026,
+    "ores": [
+      "gold_node",
+      "brightcore_node",
+      "amber_node",
+      "crystal_node"
+    ],
+    "bushChance": 0.038,
+    "flowerChance": 0.05,
+    "dayMobs": [
+      "orc_rogue",
+      "creeper_imp"
+    ],
+    "nightMobs": [
+      "orc_shaman",
+      "void_stalker",
+      "skel_mage"
+    ]
+  },
+  "mountains": {
+    "name": "Granite Mountains",
+    "subtitle": "Tier 5 \u00b7 Towering Cliffs & Peaks \u00b7 Ores: Iron, Coal, Marble, Crystal",
+    "tier": 5,
+    "hpMult": 2.1,
+    "dmgMult": 1.6,
+    "xpMult": 2.1,
+    "color": "#64748b",
+    "edgeColor": "#475569",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_dirt_edge_bot",
+    "ambient": "leaf",
+    "ambientColor": "#bef264",
+    "groundSprites": [
+      "tile_grass_0",
+      "tile_grass_1",
+      "tile_dirt_0"
+    ],
+    "treeChance": 0.045,
+    "trees": [
+      "tree_pine_green",
+      "tree_pine_dark",
+      "tree_oak",
+      "tree_pine_dead"
+    ],
+    "rockChance": 0.035,
+    "ores": [
+      "coal_node",
+      "iron_node",
+      "marble_node",
+      "gold_node",
+      "crystal_node"
+    ],
+    "bushChance": 0.028,
+    "flowerChance": 0.03,
+    "dayMobs": [
+      "orc_warrior",
+      "orc_shaman"
+    ],
+    "nightMobs": [
+      "skel_warrior",
+      "skel_mage",
+      "skel_rogue"
+    ]
+  },
+  "highlands": {
+    "name": "Stone Highlands",
+    "subtitle": "Tier 6 \u00b7 Layered Earth Ridges \u00b7 Ores: Marble, Obsidian, Gold",
+    "tier": 6,
+    "hpMult": 2.4,
+    "dmgMult": 1.75,
+    "xpMult": 2.4,
+    "color": "#6f5230",
+    "edgeColor": "#4a3419",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_dirt_edge_bot",
+    "ambient": "ash",
+    "ambientColor": "#d8c49a",
+    "groundSprites": [
+      "tile_dirt_0",
+      "tile_dirt_1",
+      "tile_dirt_2"
+    ],
+    "treeChance": 0.05,
+    "trees": [
+      "tree_pine_green",
+      "tree_oak",
+      "tree_tall_green"
+    ],
+    "rockChance": 0.034,
+    "ores": [
+      "marble_node",
+      "iron_node",
+      "gold_node",
+      "obsidian_node"
+    ],
+    "bushChance": 0.04,
+    "flowerChance": 0.045,
+    "dayMobs": [
+      "orc_warrior",
+      "orc_shaman"
+    ],
+    "nightMobs": [
+      "skel_warrior",
+      "skel_mage",
+      "skel_rogue"
+    ]
+  },
+  "desert": {
+    "name": "Sunscar Desert",
+    "subtitle": "Tier 7 \u00b7 Extreme Heat \u00b7 Ores: Sunstone, Amber, Obsidian",
+    "tier": 7,
+    "hpMult": 2.7,
+    "dmgMult": 1.9,
+    "xpMult": 2.8,
+    "color": "#e2ad74",
+    "edgeColor": "#c98e52",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_sand_edge_bot",
+    "ambient": "dust",
+    "ambientColor": "#fde68a",
+    "groundSprites": [
+      "tile_sand_0",
+      "tile_sand_1",
+      "tile_sand_2"
+    ],
+    "treeChance": 0.002,
+    "trees": [
+      "tree_dead_oak"
+    ],
+    "rockChance": 0.055,
+    "ores": [
+      "brightcore_node",
+      "amber_node",
+      "gold_node",
+      "obsidian_node"
+    ],
+    "bushChance": 0.012,
+    "flowerChance": 0.005,
+    "dayMobs": [
+      "orc_rogue",
+      "orc_warrior"
+    ],
+    "nightMobs": [
+      "skeleton",
+      "skel_warrior",
+      "skel_mage"
+    ]
+  },
+  "snow": {
+    "name": "Frostpeak Tundra",
+    "subtitle": "Tier 8 \u00b7 Freezing \u00b7 Ores: Sapphire, Crystal, Aetherium",
+    "tier": 8,
+    "hpMult": 3.1,
+    "dmgMult": 2.1,
+    "xpMult": 3.2,
+    "color": "#cbd5e1",
+    "edgeColor": "#94a3b8",
+    "cliff": "cliff_stone",
+    "cliffEdge": "tile_snow_edge_bot",
+    "ambient": "snow",
+    "ambientColor": "#f8fafc",
+    "groundSprites": [
+      "tile_snow_0",
+      "tile_snow_1",
+      "tile_snow_2"
+    ],
+    "treeChance": 0.01,
+    "trees": [
+      "tree_snow",
+      "tree_pine_dark",
+      "tree_pine_dead"
+    ],
+    "rockChance": 0.058,
+    "ores": [
+      "sapphire_node",
+      "crystal_node",
+      "mythril_node",
+      "gold_node"
+    ],
+    "bushChance": 0.008,
+    "flowerChance": 0.01,
+    "dayMobs": [
+      "orc_warrior",
+      "orc_shaman"
+    ],
+    "nightMobs": [
+      "skel_warrior",
+      "skel_mage"
+    ]
+  },
+  "mushroom": {
+    "name": "Glowing Mycelium",
+    "subtitle": "Tier 9 \u00b7 Lethal \u00b7 Ores: Crystal, Aetherium, Sapphire",
+    "tier": 9,
+    "hpMult": 3.5,
+    "dmgMult": 2.3,
+    "xpMult": 3.7,
+    "color": "#3730a3",
+    "edgeColor": "#1e1b4b",
+    "cliff": "cliff_dark",
+    "cliffEdge": "tile_stone_edge_bot",
+    "ambient": "firefly",
+    "ambientColor": "#38bdf8",
+    "groundSprites": [
+      "tile_dungeon_0",
+      "tile_dungeon_1",
+      "tile_stone_2"
+    ],
+    "treeChance": 0.006,
+    "trees": [
+      "tree_snow"
+    ],
+    "rockChance": 0.06,
+    "ores": [
+      "crystal_node",
+      "sapphire_node",
+      "mythril_node",
+      "obsidian_node"
+    ],
+    "bushChance": 0.03,
+    "flowerChance": 0.14,
+    "dayMobs": [
+      "skel_mage",
+      "creeper_imp"
+    ],
+    "nightMobs": [
+      "skel_mage",
+      "void_stalker"
+    ]
+  },
+  "corruption": {
+    "name": "The Blightlands",
+    "subtitle": "Tier 10 \u00b7 Nightmare \u00b7 Ores: Ruby, Aetherium, Blight Shards",
+    "tier": 10,
+    "hpMult": 4.0,
+    "dmgMult": 2.5,
+    "xpMult": 4.2,
+    "color": "#581c87",
+    "edgeColor": "#3b0764",
+    "cliff": "cliff_dark",
+    "cliffEdge": "tile_stone_edge_bot",
+    "ambient": "ash",
+    "ambientColor": "#c084fc",
+    "groundSprites": [
+      "tile_dungeon_0",
+      "tile_dungeon_1",
+      "tile_dirt_dark"
+    ],
+    "treeChance": 0.008,
+    "trees": [
+      "tree_dead_oak",
+      "tree_pine_dead"
+    ],
+    "rockChance": 0.068,
+    "ores": [
+      "corrupt_node",
+      "ruby_node",
+      "mythril_node",
+      "obsidian_node"
+    ],
+    "bushChance": 0.02,
+    "flowerChance": 0.02,
+    "dayMobs": [
+      "skel_rogue",
+      "creeper_imp",
+      "void_stalker"
+    ],
+    "nightMobs": [
+      "skel_warrior",
+      "skel_mage",
+      "void_stalker"
+    ]
+  },
+  "nether": {
+    "name": "The Emberdeep",
+    "subtitle": "Tier 10 \u00b7 Inferno \u00b7 Ores: Inferno, Ruby, Sunstone",
+    "tier": 10,
+    "hpMult": 4.4,
+    "dmgMult": 2.7,
+    "xpMult": 4.8,
+    "color": "#991b1b",
+    "edgeColor": "#7f1d1d",
+    "cliff": "cliff_dark",
+    "cliffEdge": "tile_dirt_edge_bot",
+    "ambient": "ash",
+    "ambientColor": "#fb923c",
+    "groundSprites": [
+      "tile_dirt_dark",
+      "tile_brick_2",
+      "tile_dirt_1"
+    ],
+    "treeChance": 0.008,
+    "trees": [
+      "tree_dead_oak"
+    ],
+    "rockChance": 0.095,
+    "ores": [
+      "inferno_node",
+      "ruby_node",
+      "brightcore_node",
+      "obsidian_node"
+    ],
+    "bushChance": 0.0,
+    "flowerChance": 0.0,
+    "dayMobs": [
+      "orc_warrior",
+      "orc_shaman",
+      "creeper_imp"
+    ],
+    "nightMobs": [
+      "orc_warrior",
+      "orc_shaman",
+      "skel_mage"
+    ]
+  },
+  "end": {
+    "name": "The Hollow Void",
+    "subtitle": "Tier 10 \u00b7 Endgame Void \u00b7 Ores: Aetherium, Ruby, Crystal",
+    "tier": 10,
+    "hpMult": 5.0,
+    "dmgMult": 3.0,
+    "xpMult": 5.5,
+    "color": "#1e1b4b",
+    "edgeColor": "#0f172a",
+    "cliff": "cliff_dark",
+    "cliffEdge": "tile_stone_edge_bot",
+    "ambient": "firefly",
+    "ambientColor": "#e879f9",
+    "groundSprites": [
+      "tile_dungeon_0",
+      "tile_dungeon_1",
+      "tile_stone_1"
+    ],
+    "treeChance": 0.006,
+    "trees": [
+      "tree_pine_dead"
+    ],
+    "rockChance": 0.08,
+    "ores": [
+      "mythril_node",
+      "ruby_node",
+      "corrupt_node",
+      "crystal_node"
+    ],
+    "bushChance": 0.0,
+    "flowerChance": 0.0,
+    "dayMobs": [
+      "void_stalker",
+      "skel_mage"
+    ],
+    "nightMobs": [
+      "void_stalker",
+      "skel_mage",
+      "skel_warrior"
+    ]
+  },
+  "swamp": {
+    "name": "Murky Bog",
+    "subtitle": "Tier 3 \u00b7 Mist & Fireflies \u00b7 Ores: Coal, Iron, Amber",
+    "tier": 3,
+    "hpMult": 1.45,
+    "dmgMult": 1.25,
+    "xpMult": 1.5,
+    "color": "#3f6212",
+    "edgeColor": "#365314",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_dirt_edge_bot",
+    "ambient": "firefly",
+    "ambientColor": "#a3e635",
+    "groundSprites": [
+      "tile_grass_dark",
+      "tile_dirt_0",
+      "tile_grass_1"
+    ],
+    "treeChance": 0.04,
+    "trees": [
+      "tree_tall_green",
+      "tree_dead_oak"
+    ],
+    "rockChance": 0.02,
+    "ores": [
+      "coal_node",
+      "iron_node",
+      "amber_node"
+    ],
+    "bushChance": 0.04,
+    "flowerChance": 0.03,
+    "dayMobs": [
+      "orc_rogue"
+    ],
+    "nightMobs": [
+      "skeleton",
+      "orc_shaman"
+    ]
+  },
+  "sakura": {
+    "name": "Sakura Grove",
+    "subtitle": "Tier 2 \u00b7 Blossom Shrines \u00b7 Ores: Copper, Marble, Crystal",
+    "tier": 2,
+    "hpMult": 1.2,
+    "dmgMult": 1.1,
+    "xpMult": 1.3,
+    "color": "#db2777",
+    "edgeColor": "#9d174d",
+    "cliff": "cliff_dirt",
+    "cliffEdge": "tile_grass_edge_bot",
+    "ambient": "pollen",
+    "ambientColor": "#fbcfe8",
+    "groundSprites": [
+      "tile_grass_0",
+      "tile_grass_1",
+      "tile_grass_2"
+    ],
+    "treeChance": 0.045,
+    "trees": [
+      "tree_oak_yellow",
+      "tree_autumn",
+      "tree_oak"
+    ],
+    "rockChance": 0.018,
+    "ores": [
+      "copper_node",
+      "marble_node",
+      "crystal_node"
+    ],
+    "bushChance": 0.03,
+    "flowerChance": 0.06,
+    "dayMobs": [
+      "orc"
+    ],
+    "nightMobs": [
+      "skeleton",
+      "skel_rogue"
+    ]
+  },
+  "volcanic": {
+    "name": "Volcanic Caldera",
+    "subtitle": "Tier 8 \u00b7 Scorching Basalt \u00b7 Ores: Obsidian, Brightcore, Ruby",
+    "tier": 8,
+    "hpMult": 3.2,
+    "dmgMult": 2.2,
+    "xpMult": 3.4,
+    "color": "#7f1d1d",
+    "edgeColor": "#450a0a",
+    "cliff": "cliff_dark",
+    "cliffEdge": "tile_stone_edge_bot",
+    "ambient": "ash",
+    "ambientColor": "#fb923c",
+    "groundSprites": [
+      "tile_dungeon_0",
+      "tile_stone_0",
+      "tile_stone_1"
+    ],
+    "treeChance": 0.005,
+    "trees": [
+      "tree_pine_dead"
+    ],
+    "rockChance": 0.05,
+    "ores": [
+      "obsidian_node",
+      "brightcore_node",
+      "ruby_node",
+      "gold_node"
+    ],
+    "bushChance": 0.005,
+    "flowerChance": 0.005,
+    "dayMobs": [
+      "orc_warrior",
+      "orc_shaman"
+    ],
+    "nightMobs": [
+      "skel_warrior",
+      "skel_mage",
+      "void_stalker"
+    ]
+  }
+}

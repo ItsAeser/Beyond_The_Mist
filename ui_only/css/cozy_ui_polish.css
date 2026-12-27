@@ -1,0 +1,651 @@
+/* =====================================================================
+   PixelCraft Realms — Cozy Tactile Pixel-RPG GUI Polish (Complete)
+   ===================================================================== */
+
+:root {
+    --cozy-bg:          #141824;
+    --cozy-panel-top:   #22293e;
+    --cozy-panel-bot:   #151a28;
+    --cozy-frame:       #d99b4e;
+    --cozy-frame-hi:    rgba(255, 232, 179, 0.28);
+    --cozy-frame-dark:  #3b2614;
+    --cozy-wood-top:    #38281d;
+    --cozy-wood-bot:    #231811;
+    --cozy-wood-edge:   #8c5a32;
+    --cozy-slot-top:    #101520;
+    --cozy-slot-bot:    #1c2436;
+    --cozy-slot-edge:   #524234;
+    --cozy-gold:        #fde047;
+    --cozy-amber:       #fbbf24;
+    --cozy-cream:       #fef3c7;
+    --cozy-text:        #f1ece1;
+    --cozy-muted:       #b8ae9c;
+}
+
+@keyframes cozyModalPop {
+    0%   { opacity: 0; transform: scale(0.94) translateY(8px); }
+    70%  { opacity: 1; transform: scale(1.01) translateY(-1px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Warm carved-frame modals (Inventory, Chest, Bosses, Settings, Workbench) */
+.modal-overlay:not(.hidden) .modal-card,
+.modal-overlay:not(.hidden) .wb-shell,
+.modal-overlay:not(.hidden) .wb-card,
+.home-card {
+    animation: cozyModalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    background: linear-gradient(180deg, var(--cozy-panel-top) 0%, var(--cozy-panel-bot) 100%) !important;
+    border: 3px solid var(--cozy-frame) !important;
+    border-radius: 12px !important;
+    color: var(--cozy-text) !important;
+    box-shadow:
+        0 0 0 2px var(--cozy-frame-dark),
+        inset 0 2px 0 var(--cozy-frame-hi),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+        0 22px 48px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Warm carved ribbon-style panel headers */
+.modal-card .panel-header,
+.wb-shell .wb-topbar,
+.wb-card .wb-header {
+    background: linear-gradient(180deg, var(--cozy-wood-top) 0%, var(--cozy-wood-bot) 100%) !important;
+    border: 2px solid var(--cozy-wood-edge) !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    margin-bottom: 10px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 224, 166, 0.22), 0 3px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+.modal-card .panel-header h3 {
+    color: #fde68a !important;
+    text-shadow: 0 2px 0 #29180d;
+    letter-spacing: 0.4px;
+}
+
+/* Workbench Tabs & Keycaps */
+.wb-tab {
+    background: linear-gradient(180deg, #2d2219 0%, #1d150f 100%) !important;
+    border: 2px solid var(--cozy-wood-edge) !important;
+    border-radius: 7px !important;
+    color: var(--cozy-cream) !important;
+    transform: none !important;
+    box-shadow: inset 0 1px 0 rgba(255, 224, 166, 0.16), 0 3px 0 rgba(0, 0, 0, 0.42);
+}
+
+.wb-tab.active {
+    background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%) !important;
+    border-color: #fde68a !important;
+    color: #1e1105 !important;
+    font-weight: 800 !important;
+}
+
+.wb-keycap {
+    background: #1a120c !important;
+    border: 2px solid var(--cozy-wood-edge) !important;
+    color: var(--cozy-gold) !important;
+    border-radius: 5px !important;
+}
+
+/* Playful tactile buttons with crisp press-down feel */
+.pixel-btn,
+.craft-tab,
+.wb-catbtn,
+.wb-btn-craft,
+.wb-btn-back,
+.close-btn,
+.home-tab {
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease !important;
+    border-radius: 7px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+.pixel-btn:hover:not(:disabled),
+.craft-tab:hover,
+.wb-catbtn:hover,
+.wb-btn-craft:hover:not(:disabled),
+.wb-btn-back:hover,
+.home-tab:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.pixel-btn:active:not(:disabled),
+.craft-tab:active,
+.wb-catbtn:active,
+.wb-btn-craft:active:not(:disabled),
+.wb-btn-back:active,
+.close-btn:active {
+    transform: translateY(2px) !important;
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25), 0 1px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+.pixel-btn.primary,
+.wb-btn-craft {
+    background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%) !important;
+    border: 2px solid var(--cozy-gold) !important;
+    color: #1f1305 !important;
+    font-weight: 800 !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.pixel-btn.danger {
+    background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%) !important;
+    border: 2px solid #f87171 !important;
+}
+
+.craft-tab.active,
+.wb-catbtn.active,
+.home-tab.active {
+    background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%) !important;
+    border-color: #fde68a !important;
+    color: #1e1105 !important;
+    font-weight: 800 !important;
+}
+
+/* Recessed cozy item slots (Inventory, Chest, Hotbar, Equipment, Accessories) */
+.inv-slot,
+.hotbar-slot,
+.equip-slot,
+.acc-slot,
+.wb-detail-sprite {
+    background: linear-gradient(180deg, var(--cozy-slot-top) 0%, var(--cozy-slot-bot) 100%) !important;
+    border: 2px solid var(--cozy-slot-edge) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 232, 179, 0.14) !important;
+    transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+.inv-slot:hover,
+.hotbar-slot:hover,
+.acc-slot:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: var(--cozy-amber) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 0 10px rgba(251, 191, 36, 0.32) !important;
+}
+
+.hotbar-slot.active {
+    border-color: var(--cozy-gold) !important;
+    box-shadow: inset 0 0 8px rgba(250, 204, 21, 0.35), 0 0 14px rgba(250, 204, 21, 0.45) !important;
+}
+
+/* Cozy recipe cards, boss cards & ingredient boxes */
+.craft-row,
+.wb-row,
+.wb-ing-item,
+.wb-ing-box,
+.wb-info-card,
+.boss-card,
+.setting-row,
+.equip-bar {
+    background: linear-gradient(180deg, rgba(35, 42, 62, 0.92) 0%, rgba(23, 28, 44, 0.95) 100%) !important;
+    border: 2px solid #473a2f !important;
+    border-radius: 8px !important;
+    transform: none !important;
+    font-style: normal !important;
+    transition: transform 0.1s ease, border-color 0.12s ease !important;
+}
+
+.wb-row > * {
+    transform: none !important;
+}
+
+.craft-row:hover,
+.wb-row:hover,
+.boss-card:hover {
+    transform: translateX(3px) !important;
+    border-color: var(--cozy-frame) !important;
+}
+
+.wb-row.active {
+    background: linear-gradient(180deg, #3a2a1c 0%, #261b12 100%) !important;
+    border-color: var(--cozy-gold) !important;
+    color: var(--cozy-cream) !important;
+}
+
+.wb-ing-header {
+    background: linear-gradient(180deg, #2d2117 0%, #1d150f 100%) !important;
+    border-bottom: 2px solid var(--cozy-wood-edge);
+}
+
+.wb-ing-title {
+    color: #fde68a !important;
+}
+
+.wb-footer {
+    background: linear-gradient(180deg, #1b140f 0%, #120d09 100%) !important;
+    border-top: 2px solid var(--cozy-wood-edge) !important;
+}
+
+/* Warm HUD bar, minimap, status pills & quick-action buttons */
+.hotbar {
+    background: linear-gradient(180deg, rgba(36, 26, 19, 0.94) 0%, rgba(22, 16, 12, 0.96) 100%) !important;
+    border: 2px solid #a8733e !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 224, 166, 0.22) !important;
+}
+
+.world-status,
+.selected-item-label {
+    background: linear-gradient(180deg, rgba(40, 29, 21, 0.92) 0%, rgba(24, 17, 12, 0.94) 100%) !important;
+    border: 2px solid var(--cozy-wood-edge) !important;
+    color: var(--cozy-cream) !important;
+}
+
+.goal-tracker {
+    background: rgba(45, 32, 14, 0.88) !important;
+    border: 1px solid rgba(251, 191, 36, 0.45) !important;
+    color: var(--cozy-gold) !important;
+}
+
+.minimap-frame {
+    background: linear-gradient(180deg, #2d2219 0%, #1b140e 100%) !important;
+    border: 2px solid var(--cozy-frame) !important;
+    box-shadow: 0 0 0 2px var(--cozy-frame-dark), 0 10px 24px rgba(0, 0, 0, 0.55) !important;
+}
+
+.icon-btn.sq {
+    background: linear-gradient(180deg, #2d2219 0%, #1d150f 100%) !important;
+    border: 2px solid var(--cozy-wood-edge) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 224, 166, 0.18) !important;
+    transition: transform 0.1s ease, border-color 0.12s ease !important;
+}
+
+.icon-btn.sq:hover {
+    transform: translateY(-2px);
+    border-color: var(--cozy-amber) !important;
+}
+
+/* Warm inputs & search bars */
+.modal-card input[type="text"],
+.modal-card select,
+.home-card input[type="text"],
+.home-card select,
+.codex-search {
+    background: #10141f !important;
+    color: var(--cozy-cream) !important;
+    border: 2px solid #524234 !important;
+    border-radius: 7px !important;
+}
+
+.modal-card input[type="text"]:focus,
+.codex-search:focus {
+    outline: none;
+    border-color: var(--cozy-amber) !important;
+}
+
+/* Toast notifications with warm badge feel */
+.toast {
+    background: linear-gradient(180deg, #2b2118 0%, #1b140e 100%) !important;
+    border: 2px solid var(--cozy-frame) !important;
+    color: var(--cozy-cream) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* =====================================================================
+   PixelCraft Mockup Bag UI (Parchment #f2d3ab + Plum #8b6d9c + #494d7e)
+   ===================================================================== */
+.bag-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(700px, 94vw);
+    animation: cozyModalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bag-tabs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.bag-tab {
+    width: 112px;
+    height: 38px;
+    background: #f2d3ab;
+    color: #272744;
+    border: 3px solid #040712;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.22), inset 0 -4px 0 rgba(0,0,0,0.18), 0 4px 0 #040712, 0 7px 8px rgba(0,0,0,0.35);
+    font: 700 16px 'Pixelify Sans', monospace;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+}
+
+.bag-tab:hover { transform: translateY(-2px); }
+.bag-tab:active { transform: translateY(2px); }
+
+.bag-tab.active {
+    background: #494d7e;
+    color: #ffffff;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.18), inset 0 -5px 0 rgba(0,0,0,0.35), 0 5px 0 #040712, 0 9px 10px rgba(0,0,0,0.42);
+}
+
+.bag-columns {
+    display: grid;
+    grid-template-columns: 1fr 205px;
+    gap: 18px;
+    align-items: stretch;
+}
+
+@media (max-width: 720px) {
+    .bag-columns { grid-template-columns: 1fr; }
+}
+
+.bag-panel {
+    background: #f2d3ab;
+    color: #272744;
+    border: 4px solid #040712;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.22), inset 0 -5px 0 rgba(0,0,0,0.18), 0 0 0 4px #8b6d9c, 0 0 0 8px #040712, 0 10px 0 5px rgba(0,0,0,0.28), 0 18px 24px rgba(0,0,0,0.45);
+    border-radius: 4px;
+    padding: 12px 14px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bag-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.bag-pane.hidden { display: none !important; }
+
+.bag-pane-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.bag-title {
+    margin: 0;
+    color: #494d7e;
+    font: 700 21px 'Pixelify Sans', monospace;
+}
+
+.bag-grid {
+    display: grid !important;
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: auto !important;
+    gap: 8px !important;
+    row-gap: 8px !important;
+    column-gap: 8px !important;
+    align-content: space-evenly !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+}
+
+#inventoryModal .inv-slot,
+#inventoryModal .equip-slot,
+#inventoryModal .acc-slot {
+    background: #fbf5ef !important;
+    color: #272744 !important;
+    border: 3px solid #8b6d9c !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 5px 6px rgba(0,0,0,0.18), 0 2px 0 rgba(255,255,255,0.15) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+#inventoryModal .equip-slot,
+#inventoryModal .acc-slot {
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    font-size: 9px !important;
+    text-align: center;
+}
+
+#inventoryModal .inv-slot img {
+    width: 24px !important;
+    height: 24px !important;
+    image-rendering: pixelated;
+}
+
+#inventoryModal .inv-name {
+    display: none !important;
+}
+
+#inventoryModal .slot-count {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    color: #494d7e !important;
+    font-weight: 800;
+    font-size: 11px !important;
+    line-height: 1;
+}
+
+.bag-hotbar-sep {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 3px solid #8b6d9c;
+    padding-top: 8px;
+    margin-top: 2px;
+    font: 700 12px 'Pixelify Sans', monospace;
+    color: #494d7e;
+    text-transform: uppercase;
+}
+
+.bag-hotbar-grid {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    row-gap: 6px !important;
+    column-gap: 6px !important;
+}
+
+#inventoryModal .bag-hotbar-slot {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    position: relative;
+}
+
+.bag-hotbar-slot.active {
+    border-color: #494d7e !important;
+    box-shadow: inset 0 0 0 2px #494d7e, 0 0 8px rgba(73,77,126,0.4) !important;
+}
+
+.bag-hotbar-num {
+    position: absolute;
+    top: 1px;
+    left: 3px;
+    font: 700 9px 'Pixelify Sans', monospace;
+    color: #8b6d9c;
+}
+
+body.ui-dark .bag-hotbar-sep {
+    border-top-color: #5a4468;
+    color: #d7c7ea;
+}
+
+.bag-search {
+    background: #fbf5ef !important;
+    color: #272744 !important;
+    border: 3px solid #8b6d9c !important;
+    border-radius: 3px !important;
+    padding: 4px 8px;
+    font: 600 12px 'Pixelify Sans', monospace;
+    width: 135px;
+}
+
+.bag-mini-btn {
+    background: #fbf5ef;
+    color: #272744;
+    border: 2px solid #040712;
+    box-shadow: 0 3px 0 #040712;
+    padding: 4px 9px;
+    font: 700 12px 'Pixelify Sans', monospace;
+    cursor: pointer;
+}
+
+.bag-mini-btn.primary {
+    background: #494d7e;
+    color: #fff;
+}
+
+.bag-side {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.bag-eq-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bag-eq-lbl {
+    font: 700 12px 'Pixelify Sans', monospace;
+    color: #494d7e;
+    text-transform: uppercase;
+}
+
+.bag-acc-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.bag-close-btn {
+    margin-top: auto;
+    width: 100%;
+    height: 38px;
+    background: #f2d3ab;
+    color: #272744;
+    border: 3px solid #040712;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.22), inset 0 -4px 0 rgba(0,0,0,0.18), 0 4px 0 #040712, 0 7px 8px rgba(0,0,0,0.35);
+    font: 700 16px 'Pixelify Sans', monospace;
+    cursor: pointer;
+}
+
+.bag-close-btn:hover { background: #fbf5ef; }
+.bag-close-btn:active { transform: translateY(2px); }
+
+#bagTabCrafting .craft-row {
+    background: #fbf5ef !important;
+    color: #272744 !important;
+    border: 3px solid #8b6d9c !important;
+}
+
+#bagTabCrafting .craft-name,
+#bagTabCrafting .craft-ings {
+    color: #272744 !important;
+}
+
+.bag-quest-card {
+    background: #fbf5ef;
+    border: 3px solid #8b6d9c;
+    padding: 8px 10px;
+    color: #272744;
+    font: 600 13px 'Pixelify Sans', monospace;
+}
+
+/* =====================================================================
+   Dark Mode (Same Warm Hues, Deeper / Darker Shades)
+   ===================================================================== */
+body.ui-dark {
+    --cozy-bg:          #0a0d15;
+    --cozy-panel-top:   #151a28;
+    --cozy-panel-bot:   #0c0f19;
+    --cozy-frame:       #9c6b30;
+    --cozy-frame-hi:    rgba(255, 224, 166, 0.14);
+    --cozy-frame-dark:  #24160a;
+    --cozy-wood-top:    #251a12;
+    --cozy-wood-bot:    #160f0a;
+    --cozy-wood-edge:   #633e20;
+    --cozy-slot-top:    #090c14;
+    --cozy-slot-bot:    #111624;
+    --cozy-slot-edge:   #3a2e23;
+    --cozy-text:        #e8dfd1;
+    --cozy-muted:       #9c9281;
+}
+
+body.ui-dark .bag-panel {
+    background: #4e3d2d !important;
+    color: #f3e6d3 !important;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.08), inset 0 -6px 0 rgba(0,0,0,0.38), 0 0 0 4px #5a4468, 0 0 0 8px #040712, 0 14px 0 6px rgba(0,0,0,0.42), 0 24px 30px rgba(0,0,0,0.65) !important;
+}
+
+body.ui-dark .bag-tab {
+    background: #4e3d2d;
+    color: #f3e6d3;
+}
+
+body.ui-dark .bag-tab.active {
+    background: #33365e;
+    color: #ffffff;
+}
+
+body.ui-dark .bag-title,
+body.ui-dark .bag-eq-lbl,
+body.ui-dark #bagMapCoords {
+    color: #d7c7ea !important;
+}
+
+body.ui-dark #inventoryModal .inv-slot,
+body.ui-dark #inventoryModal .equip-slot,
+body.ui-dark #inventoryModal .acc-slot,
+body.ui-dark #bagTabCrafting .craft-row,
+body.ui-dark .bag-quest-card,
+body.ui-dark .bag-search,
+body.ui-dark .bag-mini-btn {
+    background: #2b2119 !important;
+    color: #f3e6d3 !important;
+    border-color: #5a4468 !important;
+}
+
+body.ui-dark .bag-mini-btn.primary {
+    background: #33365e !important;
+    color: #ffffff !important;
+}
+
+body.ui-dark #inventoryModal .inv-name,
+body.ui-dark #bagTabCrafting .craft-name,
+body.ui-dark #bagTabCrafting .craft-ings,
+body.ui-dark .bag-quest-card div {
+    color: #f3e6d3 !important;
+}
+
+body.ui-dark #inventoryModal .slot-count {
+    color: #fde047 !important;
+}
+
+body.ui-dark .bag-close-btn {
+    background: #4e3d2d;
+    color: #f3e6d3;
+}
+
+body.ui-dark .bag-close-btn:hover {
+    background: #5c4836;
+}
+

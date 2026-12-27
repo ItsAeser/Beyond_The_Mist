@@ -1,0 +1,10 @@
+{
+  "id": "golden_overhaul_example",
+  "name": "Heroic Relics Overhaul (Example Mod)",
+  "author": "PixelCraft Community",
+  "description": "Example JSON mod pack showing how to customize item stats or add biome tweaks via data/mods/.",
+  "itemOverrides": {
+    "wood_sword": { "damage": 16 }
+  },
+  "biomeOverrides": {}
+}

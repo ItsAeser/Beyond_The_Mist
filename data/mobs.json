@@ -1,0 +1,293 @@
+{
+  "orc": {
+    "name": "Orc Scout",
+    "hp": 45,
+    "damage": 9,
+    "speed": 2.0,
+    "ai": "melee",
+    "xp": 15,
+    "idleAnim": "orc_idle",
+    "runAnim": "orc_run",
+    "scale": 1.0,
+    "drops": [
+      { "item": "raw_meat", "min": 1, "max": 2, "chance": 0.7 },
+      { "item": "coin", "min": 3, "max": 8, "chance": 0.9 },
+      { "item": "wood", "min": 1, "max": 3, "chance": 0.5 }
+    ]
+  },
+  "orc_rogue": {
+    "name": "Orc Raider",
+    "hp": 58,
+    "damage": 13,
+    "speed": 2.7,
+    "ai": "melee",
+    "xp": 22,
+    "idleAnim": "orc_rogue_idle",
+    "runAnim": "orc_rogue_run",
+    "scale": 1.0,
+    "drops": [
+      { "item": "coin", "min": 5, "max": 12, "chance": 1.0 },
+      { "item": "iron_ore", "min": 1, "max": 2, "chance": 0.4 },
+      { "item": "arrow", "min": 3, "max": 7, "chance": 0.6 }
+    ]
+  },
+  "orc_warrior": {
+    "name": "Orc Brute",
+    "hp": 95,
+    "damage": 17,
+    "speed": 1.8,
+    "ai": "melee",
+    "xp": 35,
+    "idleAnim": "orc_warrior_idle",
+    "runAnim": "orc_warrior_run",
+    "scale": 1.15,
+    "drops": [
+      { "item": "coin", "min": 8, "max": 18, "chance": 1.0 },
+      { "item": "raw_meat", "min": 1, "max": 3, "chance": 0.8 },
+      { "item": "copper_ore", "min": 1, "max": 3, "chance": 0.55 },
+      { "item": "iron_ore", "min": 1, "max": 2, "chance": 0.35 }
+    ]
+  },
+  "orc_shaman": {
+    "name": "Orc Shaman",
+    "hp": 72,
+    "damage": 15,
+    "speed": 1.75,
+    "ai": "ranged",
+    "projectileColor": "#f97316",
+    "attackCooldown": 2.1,
+    "xp": 40,
+    "idleAnim": "orc_shaman_idle",
+    "runAnim": "orc_shaman_run",
+    "scale": 1.05,
+    "drops": [
+      { "item": "coin", "min": 10, "max": 22, "chance": 1.0 },
+      { "item": "crystal", "min": 1, "max": 2, "chance": 0.45 },
+      { "item": "mana_potion", "min": 1, "max": 1, "chance": 0.35 }
+    ]
+  },
+  "skeleton": {
+    "name": "Skeleton",
+    "hp": 50,
+    "damage": 12,
+    "speed": 2.15,
+    "ai": "melee",
+    "xp": 20,
+    "idleAnim": "skel_idle",
+    "runAnim": "skel_run",
+    "scale": 1.0,
+    "drops": [
+      { "item": "bone", "min": 1, "max": 3, "chance": 0.9 },
+      { "item": "coin", "min": 4, "max": 10, "chance": 0.85 },
+      { "item": "arrow", "min": 2, "max": 6, "chance": 0.45 }
+    ]
+  },
+  "skel_rogue": {
+    "name": "Bone Stalker",
+    "hp": 62,
+    "damage": 15,
+    "speed": 2.85,
+    "ai": "melee",
+    "xp": 28,
+    "idleAnim": "skel_rogue_idle",
+    "runAnim": "skel_rogue_run",
+    "scale": 1.0,
+    "drops": [
+      { "item": "bone", "min": 2, "max": 4, "chance": 0.95 },
+      { "item": "coin", "min": 6, "max": 14, "chance": 0.9 }
+    ]
+  },
+  "skel_warrior": {
+    "name": "Crypt Knight",
+    "hp": 110,
+    "damage": 20,
+    "speed": 1.85,
+    "ai": "melee",
+    "xp": 42,
+    "idleAnim": "skel_warrior_idle",
+    "runAnim": "skel_warrior_run",
+    "scale": 1.15,
+    "drops": [
+      { "item": "bone", "min": 2, "max": 5, "chance": 1.0 },
+      { "item": "iron_bar", "min": 1, "max": 2, "chance": 0.4 },
+      { "item": "gold_ore", "min": 1, "max": 2, "chance": 0.35 },
+      { "item": "coin", "min": 10, "max": 24, "chance": 1.0 }
+    ]
+  },
+  "skel_mage": {
+    "name": "Skeleton Mage",
+    "hp": 78,
+    "damage": 18,
+    "speed": 1.7,
+    "ai": "ranged",
+    "projectileColor": "#a855f7",
+    "attackCooldown": 1.9,
+    "xp": 48,
+    "idleAnim": "skel_mage_idle",
+    "runAnim": "skel_mage_run",
+    "scale": 1.05,
+    "drops": [
+      { "item": "bone", "min": 2, "max": 4, "chance": 0.9 },
+      { "item": "crystal", "min": 1, "max": 3, "chance": 0.55 },
+      { "item": "health_potion", "min": 1, "max": 1, "chance": 0.35 }
+    ]
+  },
+  "orc_warlord": {
+    "name": "GROK, ORC WARLORD",
+    "isBoss": true,
+    "hp": 650,
+    "damage": 28,
+    "speed": 2.15,
+    "ai": "boss_warlord",
+    "projectileColor": "#ef4444",
+    "attackCooldown": 2.2,
+    "xp": 300,
+    "idleAnim": "orc_warrior_idle",
+    "runAnim": "orc_warrior_run",
+    "scale": 2.1,
+    "drops": [
+      { "item": "coin", "min": 80, "max": 150, "chance": 1.0 },
+      { "item": "gold_bar", "min": 4, "max": 7, "chance": 1.0 },
+      { "item": "iron_bar", "min": 6, "max": 10, "chance": 1.0 },
+      { "item": "crystal", "min": 3, "max": 6, "chance": 1.0 },
+      { "item": "health_potion", "min": 3, "max": 5, "chance": 1.0 }
+    ]
+  },
+  "skeletal_lich": {
+    "name": "MALAKOR, SKELETAL LICH",
+    "isBoss": true,
+    "hp": 920,
+    "damage": 34,
+    "speed": 2.0,
+    "ai": "boss_lich",
+    "projectileColor": "#c084fc",
+    "attackCooldown": 1.7,
+    "xp": 500,
+    "idleAnim": "skel_mage_idle",
+    "runAnim": "skel_mage_run",
+    "scale": 2.15,
+    "drops": [
+      { "item": "coin", "min": 140, "max": 240, "chance": 1.0 },
+      { "item": "crystal", "min": 8, "max": 14, "chance": 1.0 },
+      { "item": "gold_bar", "min": 6, "max": 10, "chance": 1.0 },
+      { "item": "bone", "min": 12, "max": 20, "chance": 1.0 },
+      { "item": "crystal_blade", "min": 1, "max": 1, "chance": 0.65 }
+    ]
+  },
+  "creeper_imp": {
+    "name": "Fuse Imp",
+    "hp": 42,
+    "damage": 26,
+    "speed": 2.4,
+    "ai": "explosive",
+    "xp": 30,
+    "idleAnim": "orc_rogue_idle",
+    "runAnim": "orc_rogue_run",
+    "scale": 0.95,
+    "drops": [
+      { "item": "coal", "min": 2, "max": 5, "chance": 0.95 },
+      { "item": "redstone_dust", "min": 2, "max": 5, "chance": 0.7 },
+      { "item": "coin", "min": 8, "max": 16, "chance": 0.85 }
+    ]
+  },
+  "void_stalker": {
+    "name": "Rift Walker",
+    "hp": 135,
+    "damage": 24,
+    "speed": 3.1,
+    "ai": "teleport",
+    "xp": 65,
+    "idleAnim": "skel_rogue_idle",
+    "runAnim": "skel_rogue_run",
+    "scale": 1.25,
+    "drops": [
+      { "item": "corrupt_shard", "min": 1, "max": 3, "chance": 0.85 },
+      { "item": "crystal", "min": 1, "max": 2, "chance": 0.55 },
+      { "item": "coin", "min": 15, "max": 28, "chance": 1.0 }
+    ]
+  },
+  "forest_sentinel": {
+    "name": "FOREST SENTINEL",
+    "isBoss": true,
+    "hp": 360,
+    "damage": 18,
+    "speed": 2.0,
+    "ai": "boss_warlord",
+    "projectileColor": "#4ade80",
+    "attackCooldown": 2.5,
+    "xp": 180,
+    "idleAnim": "orc_idle",
+    "runAnim": "orc_run",
+    "scale": 1.9,
+    "drops": [
+      { "item": "coin", "min": 45, "max": 85, "chance": 1.0 },
+      { "item": "copper_bar", "min": 5, "max": 9, "chance": 1.0 },
+      { "item": "wood_yoyo", "min": 1, "max": 1, "chance": 0.8 },
+      { "item": "health_potion", "min": 2, "max": 4, "chance": 1.0 }
+    ]
+  },
+  "wall_of_flesh": {
+    "name": "CRIMSON COLOSSUS",
+    "isBoss": true,
+    "triggersHardmode": true,
+    "hp": 780,
+    "damage": 30,
+    "speed": 2.25,
+    "ai": "boss_lich",
+    "projectileColor": "#ef4444",
+    "attackCooldown": 1.65,
+    "xp": 450,
+    "idleAnim": "orc_shaman_idle",
+    "runAnim": "orc_shaman_run",
+    "scale": 2.25,
+    "drops": [
+      { "item": "coin", "min": 120, "max": 220, "chance": 1.0 },
+      { "item": "mythril_bar", "min": 5, "max": 9, "chance": 1.0 },
+      { "item": "hermes_boots", "min": 1, "max": 1, "chance": 0.85 },
+      { "item": "valor_shield", "min": 1, "max": 1, "chance": 0.75 },
+      { "item": "spell_book", "min": 1, "max": 1, "chance": 0.75 }
+    ]
+  },
+  "ender_dragon": {
+    "name": "VAELOR, VOID WYRM",
+    "isBoss": true,
+    "hp": 1450,
+    "damage": 38,
+    "speed": 2.65,
+    "ai": "boss_lich",
+    "projectileColor": "#d946ef",
+    "attackCooldown": 1.35,
+    "xp": 950,
+    "idleAnim": "skel_warrior_idle",
+    "runAnim": "skel_warrior_run",
+    "scale": 2.55,
+    "drops": [
+      { "item": "elytra", "min": 1, "max": 1, "chance": 1.0 },
+      { "item": "laser_gun", "min": 1, "max": 1, "chance": 0.85 },
+      { "item": "star_summon_staff", "min": 1, "max": 1, "chance": 0.85 },
+      { "item": "coin", "min": 250, "max": 400, "chance": 1.0 },
+      { "item": "crystal", "min": 12, "max": 20, "chance": 1.0 }
+    ]
+  },
+  "storm_king": {
+    "name": "TEMPEST SOVEREIGN",
+    "isBoss": true,
+    "hp": 1850,
+    "damage": 42,
+    "speed": 2.45,
+    "ai": "boss_lich",
+    "projectileColor": "#c084fc",
+    "attackCooldown": 1.25,
+    "xp": 1400,
+    "idleAnim": "orc_shaman_idle",
+    "runAnim": "orc_shaman_run",
+    "scale": 2.8,
+    "drops": [
+      { "item": "totem_return", "min": 1, "max": 1, "chance": 1.0 },
+      { "item": "storm_horn", "min": 1, "max": 1, "chance": 0.25 },
+      { "item": "mythril_bar", "min": 10, "max": 16, "chance": 1.0 },
+      { "item": "crystal", "min": 16, "max": 24, "chance": 1.0 },
+      { "item": "coin", "min": 350, "max": 600, "chance": 1.0 }
+    ]
+  }
+}

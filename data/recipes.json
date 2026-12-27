@@ -1,0 +1,1754 @@
+[
+  {
+    "id": "wood_plank",
+    "category": "building",
+    "station": "hand",
+    "result": "wood_plank",
+    "count": 4,
+    "ingredients": {
+      "wood": 1
+    }
+  },
+  {
+    "id": "wood_wall",
+    "category": "building",
+    "station": "workbench",
+    "result": "wood_wall",
+    "count": 4,
+    "ingredients": {
+      "wood_plank": 2
+    }
+  },
+  {
+    "id": "wood_bridge",
+    "category": "building",
+    "station": "hand",
+    "result": "wood_bridge",
+    "count": 4,
+    "ingredients": {
+      "wood_plank": 2
+    }
+  },
+  {
+    "id": "stone_brick",
+    "category": "building",
+    "station": "workbench",
+    "result": "stone_brick",
+    "count": 4,
+    "ingredients": {
+      "stone": 2
+    }
+  },
+  {
+    "id": "stone_wall",
+    "category": "building",
+    "station": "workbench",
+    "result": "stone_wall",
+    "count": 4,
+    "ingredients": {
+      "stone": 3
+    }
+  },
+  {
+    "id": "door",
+    "category": "building",
+    "station": "workbench",
+    "result": "door",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 4
+    }
+  },
+  {
+    "id": "torch",
+    "category": "building",
+    "station": "hand",
+    "result": "torch",
+    "count": 4,
+    "ingredients": {
+      "wood": 1,
+      "coal": 1
+    }
+  },
+  {
+    "id": "bonfire",
+    "category": "stations",
+    "station": "hand",
+    "result": "bonfire",
+    "count": 1,
+    "ingredients": {
+      "wood": 4,
+      "stone": 3
+    }
+  },
+  {
+    "id": "workbench",
+    "category": "stations",
+    "station": "hand",
+    "result": "workbench",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 6
+    }
+  },
+  {
+    "id": "furnace",
+    "category": "stations",
+    "station": "workbench",
+    "result": "furnace",
+    "count": 1,
+    "ingredients": {
+      "stone": 10,
+      "coal": 2
+    }
+  },
+  {
+    "id": "anvil",
+    "category": "stations",
+    "station": "workbench",
+    "result": "anvil",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 5,
+      "wood": 4
+    }
+  },
+  {
+    "id": "chest",
+    "category": "stations",
+    "station": "workbench",
+    "result": "chest",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 6,
+      "copper_ore": 1
+    }
+  },
+  {
+    "id": "bed",
+    "category": "stations",
+    "station": "workbench",
+    "result": "bed",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 6,
+      "fiber": 6
+    }
+  },
+  {
+    "id": "copper_bar",
+    "category": "resources",
+    "station": "furnace",
+    "result": "copper_bar",
+    "count": 1,
+    "ingredients": {
+      "copper_ore": 2,
+      "coal": 1
+    }
+  },
+  {
+    "id": "iron_bar",
+    "category": "resources",
+    "station": "furnace",
+    "result": "iron_bar",
+    "count": 1,
+    "ingredients": {
+      "iron_ore": 2,
+      "coal": 1
+    }
+  },
+  {
+    "id": "gold_bar",
+    "category": "resources",
+    "station": "furnace",
+    "result": "gold_bar",
+    "count": 1,
+    "ingredients": {
+      "gold_ore": 2,
+      "coal": 1
+    }
+  },
+  {
+    "id": "cooked_meat",
+    "category": "food",
+    "station": "bonfire",
+    "result": "cooked_meat",
+    "count": 1,
+    "ingredients": {
+      "raw_meat": 1
+    }
+  },
+  {
+    "id": "bread",
+    "category": "food",
+    "station": "bonfire",
+    "result": "bread",
+    "count": 2,
+    "ingredients": {
+      "carrot": 2,
+      "fiber": 2
+    }
+  },
+  {
+    "id": "health_potion",
+    "category": "food",
+    "station": "workbench",
+    "result": "health_potion",
+    "count": 1,
+    "ingredients": {
+      "berries": 3,
+      "mushroom": 2
+    }
+  },
+  {
+    "id": "mana_potion",
+    "category": "food",
+    "station": "workbench",
+    "result": "mana_potion",
+    "count": 1,
+    "ingredients": {
+      "crystal": 1,
+      "mushroom": 2
+    }
+  },
+  {
+    "id": "speed_potion",
+    "category": "food",
+    "station": "workbench",
+    "result": "speed_potion",
+    "count": 1,
+    "ingredients": {
+      "carrot": 2,
+      "crystal": 1
+    }
+  },
+  {
+    "id": "arrow",
+    "category": "weapons",
+    "station": "hand",
+    "result": "arrow",
+    "count": 12,
+    "ingredients": {
+      "wood": 1,
+      "stone": 1
+    }
+  },
+  {
+    "id": "wood_pickaxe",
+    "category": "tools",
+    "station": "hand",
+    "result": "wood_pickaxe",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 4,
+      "wood": 2
+    }
+  },
+  {
+    "id": "stone_pickaxe",
+    "category": "tools",
+    "station": "workbench",
+    "result": "stone_pickaxe",
+    "count": 1,
+    "ingredients": {
+      "stone": 4,
+      "wood": 2
+    }
+  },
+  {
+    "id": "copper_pickaxe",
+    "category": "tools",
+    "station": "anvil",
+    "result": "copper_pickaxe",
+    "count": 1,
+    "ingredients": {
+      "copper_bar": 5,
+      "wood": 2
+    }
+  },
+  {
+    "id": "iron_pickaxe",
+    "category": "tools",
+    "station": "anvil",
+    "result": "iron_pickaxe",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 6,
+      "wood": 2
+    }
+  },
+  {
+    "id": "gold_pickaxe",
+    "category": "tools",
+    "station": "anvil",
+    "result": "gold_pickaxe",
+    "count": 1,
+    "ingredients": {
+      "gold_bar": 6,
+      "wood": 2
+    }
+  },
+  {
+    "id": "crystal_pickaxe",
+    "category": "tools",
+    "station": "anvil",
+    "result": "crystal_pickaxe",
+    "count": 1,
+    "ingredients": {
+      "crystal": 6,
+      "gold_bar": 4
+    }
+  },
+  {
+    "id": "wood_axe",
+    "category": "tools",
+    "station": "hand",
+    "result": "wood_axe",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 4,
+      "wood": 2
+    }
+  },
+  {
+    "id": "stone_axe",
+    "category": "tools",
+    "station": "workbench",
+    "result": "stone_axe",
+    "count": 1,
+    "ingredients": {
+      "stone": 4,
+      "wood": 2
+    }
+  },
+  {
+    "id": "iron_axe",
+    "category": "tools",
+    "station": "anvil",
+    "result": "iron_axe",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 5,
+      "wood": 2
+    }
+  },
+  {
+    "id": "wood_sword",
+    "category": "weapons",
+    "station": "hand",
+    "result": "wood_sword",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 5
+    }
+  },
+  {
+    "id": "stone_sword",
+    "category": "weapons",
+    "station": "workbench",
+    "result": "stone_sword",
+    "count": 1,
+    "ingredients": {
+      "stone": 5,
+      "wood": 2
+    }
+  },
+  {
+    "id": "copper_sword",
+    "category": "weapons",
+    "station": "anvil",
+    "result": "copper_sword",
+    "count": 1,
+    "ingredients": {
+      "copper_bar": 5,
+      "wood": 2
+    }
+  },
+  {
+    "id": "iron_sword",
+    "category": "weapons",
+    "station": "anvil",
+    "result": "iron_sword",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 6,
+      "wood": 2
+    }
+  },
+  {
+    "id": "gold_sword",
+    "category": "weapons",
+    "station": "anvil",
+    "result": "gold_sword",
+    "count": 1,
+    "ingredients": {
+      "gold_bar": 6,
+      "bone": 3
+    }
+  },
+  {
+    "id": "crystal_blade",
+    "category": "weapons",
+    "station": "anvil",
+    "result": "crystal_blade",
+    "count": 1,
+    "ingredients": {
+      "crystal": 8,
+      "gold_bar": 4,
+      "bone": 4
+    }
+  },
+  {
+    "id": "wood_bow",
+    "category": "weapons",
+    "station": "workbench",
+    "result": "wood_bow",
+    "count": 1,
+    "ingredients": {
+      "wood": 4,
+      "fiber": 5
+    }
+  },
+  {
+    "id": "bone_bow",
+    "category": "weapons",
+    "station": "anvil",
+    "result": "bone_bow",
+    "count": 1,
+    "ingredients": {
+      "bone": 8,
+      "fiber": 8,
+      "iron_bar": 3,
+      "gold_ore": 2
+    }
+  },
+  {
+    "id": "wood_staff",
+    "category": "weapons",
+    "station": "workbench",
+    "result": "wood_staff",
+    "count": 1,
+    "ingredients": {
+      "wood": 5,
+      "crystal": 2
+    }
+  },
+  {
+    "id": "crystal_staff",
+    "category": "weapons",
+    "station": "anvil",
+    "result": "crystal_staff",
+    "count": 1,
+    "ingredients": {
+      "crystal": 8,
+      "gold_bar": 3,
+      "bone": 3
+    }
+  },
+  {
+    "id": "wood_armor",
+    "category": "armor",
+    "station": "workbench",
+    "result": "wood_armor",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 10,
+      "fiber": 4
+    }
+  },
+  {
+    "id": "copper_armor",
+    "category": "armor",
+    "station": "anvil",
+    "result": "copper_armor",
+    "count": 1,
+    "ingredients": {
+      "copper_bar": 8
+    }
+  },
+  {
+    "id": "iron_armor",
+    "category": "armor",
+    "station": "anvil",
+    "result": "iron_armor",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 10
+    }
+  },
+  {
+    "id": "gold_armor",
+    "category": "armor",
+    "station": "anvil",
+    "result": "gold_armor",
+    "count": 1,
+    "ingredients": {
+      "gold_bar": 10,
+      "crystal": 2
+    }
+  },
+  {
+    "id": "crystal_armor",
+    "category": "armor",
+    "station": "anvil",
+    "result": "crystal_armor",
+    "count": 1,
+    "ingredients": {
+      "crystal": 10,
+      "iron_bar": 6
+    }
+  },
+  {
+    "id": "war_horn",
+    "category": "boss",
+    "station": "workbench",
+    "result": "war_horn",
+    "count": 1,
+    "ingredients": {
+      "bone": 4,
+      "copper_bar": 3,
+      "wood": 4,
+      "gold_bar": 2
+    }
+  },
+  {
+    "id": "skull_relic",
+    "category": "boss",
+    "station": "anvil",
+    "result": "skull_relic",
+    "count": 1,
+    "ingredients": {
+      "bone": 8,
+      "crystal": 4,
+      "gold_bar": 2
+    }
+  },
+  {
+    "id": "sentinel_crown",
+    "category": "boss",
+    "station": "workbench",
+    "result": "sentinel_crown",
+    "count": 1,
+    "ingredients": {
+      "wood": 6,
+      "fiber": 6,
+      "copper_ore": 2,
+      "gold_ore": 3,
+      "crystal": 1
+    }
+  },
+  {
+    "id": "flesh_totem",
+    "category": "boss",
+    "station": "anvil",
+    "result": "flesh_totem",
+    "count": 1,
+    "ingredients": {
+      "raw_meat": 5,
+      "inferno_ore": 4,
+      "bone": 4
+    }
+  },
+  {
+    "id": "dragon_eye",
+    "category": "boss",
+    "station": "anvil",
+    "result": "dragon_eye",
+    "count": 1,
+    "ingredients": {
+      "corrupt_shard": 4,
+      "crystal": 6,
+      "mythril_bar": 3
+    }
+  },
+  {
+    "id": "mythril_bar",
+    "category": "resources",
+    "station": "furnace",
+    "result": "mythril_bar",
+    "count": 1,
+    "ingredients": {
+      "mythril_ore": 2,
+      "coal": 1
+    }
+  },
+  {
+    "id": "purification_powder",
+    "category": "food",
+    "station": "workbench",
+    "result": "purification_powder",
+    "count": 4,
+    "ingredients": {
+      "crystal": 1,
+      "mushroom": 2
+    }
+  },
+  {
+    "id": "ironskin_potion",
+    "category": "food",
+    "station": "workbench",
+    "result": "ironskin_potion",
+    "count": 1,
+    "ingredients": {
+      "iron_ore": 1,
+      "berries": 2
+    }
+  },
+  {
+    "id": "wood_yoyo",
+    "category": "weapons",
+    "station": "workbench",
+    "result": "wood_yoyo",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 4,
+      "fiber": 6
+    }
+  },
+  {
+    "id": "summon_staff",
+    "category": "weapons",
+    "station": "workbench",
+    "result": "summon_staff",
+    "count": 1,
+    "ingredients": {
+      "wood": 4,
+      "bone": 4,
+      "fiber": 3
+    }
+  },
+  {
+    "id": "star_summon_staff",
+    "category": "weapons",
+    "station": "anvil",
+    "result": "star_summon_staff",
+    "count": 1,
+    "ingredients": {
+      "crystal": 6,
+      "mythril_bar": 4
+    }
+  },
+  {
+    "id": "spell_book",
+    "category": "weapons",
+    "station": "workbench",
+    "result": "spell_book",
+    "count": 1,
+    "ingredients": {
+      "fiber": 6,
+      "inferno_ore": 3,
+      "crystal": 2
+    }
+  },
+  {
+    "id": "laser_gun",
+    "category": "weapons",
+    "station": "anvil",
+    "result": "laser_gun",
+    "count": 1,
+    "ingredients": {
+      "mythril_bar": 6,
+      "redstone_dust": 8,
+      "crystal": 6
+    }
+  },
+  {
+    "id": "hermes_boots",
+    "category": "armor",
+    "station": "anvil",
+    "result": "hermes_boots",
+    "count": 1,
+    "ingredients": {
+      "fiber": 8,
+      "copper_bar": 3,
+      "coin": 20,
+      "gold_bar": 2,
+      "crystal": 1
+    }
+  },
+  {
+    "id": "cloud_bottle",
+    "category": "armor",
+    "station": "workbench",
+    "result": "cloud_bottle",
+    "count": 1,
+    "ingredients": {
+      "crystal": 2,
+      "fiber": 6
+    }
+  },
+  {
+    "id": "valor_shield",
+    "category": "armor",
+    "station": "anvil",
+    "result": "valor_shield",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 6,
+      "gold_bar": 2
+    }
+  },
+  {
+    "id": "fledgling_wings",
+    "category": "armor",
+    "station": "anvil",
+    "result": "fledgling_wings",
+    "count": 1,
+    "ingredients": {
+      "mythril_bar": 5,
+      "fiber": 12,
+      "crystal": 4
+    }
+  },
+  {
+    "id": "grappling_hook",
+    "category": "tools",
+    "station": "workbench",
+    "result": "grappling_hook",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 3,
+      "fiber": 6
+    }
+  },
+  {
+    "id": "firework_rocket",
+    "category": "tools",
+    "station": "hand",
+    "result": "firework_rocket",
+    "count": 8,
+    "ingredients": {
+      "coal": 1,
+      "fiber": 2,
+      "redstone_dust": 1
+    }
+  },
+  {
+    "id": "redstone_dust",
+    "category": "building",
+    "station": "hand",
+    "result": "redstone_dust",
+    "count": 6,
+    "ingredients": {
+      "stone": 2,
+      "coal": 1
+    }
+  },
+  {
+    "id": "redstone_lever",
+    "category": "building",
+    "station": "hand",
+    "result": "redstone_lever",
+    "count": 2,
+    "ingredients": {
+      "wood": 1,
+      "redstone_dust": 1
+    }
+  },
+  {
+    "id": "redstone_lamp",
+    "category": "building",
+    "station": "workbench",
+    "result": "redstone_lamp",
+    "count": 2,
+    "ingredients": {
+      "redstone_dust": 3,
+      "torch": 1,
+      "wood_plank": 2
+    }
+  },
+  {
+    "id": "redstone_piston",
+    "category": "building",
+    "station": "workbench",
+    "result": "redstone_piston",
+    "count": 2,
+    "ingredients": {
+      "wood_plank": 3,
+      "stone": 4,
+      "redstone_dust": 2
+    }
+  },
+  {
+    "id": "wood_table",
+    "category": "stations",
+    "station": "hand",
+    "result": "wood_table",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 4
+    }
+  },
+  {
+    "id": "enchanting_table",
+    "category": "stations",
+    "station": "anvil",
+    "result": "enchanting_table",
+    "count": 1,
+    "ingredients": {
+      "crystal": 4,
+      "gold_bar": 2,
+      "stone_brick": 4
+    }
+  },
+  {
+    "id": "nether_portal",
+    "category": "stations",
+    "station": "workbench",
+    "result": "nether_portal",
+    "count": 1,
+    "ingredients": {
+      "stone": 12,
+      "coal": 6,
+      "iron_bar": 2,
+      "obsidian": 6,
+      "gold_bar": 2
+    }
+  },
+  {
+    "id": "end_portal",
+    "category": "stations",
+    "station": "anvil",
+    "result": "end_portal",
+    "count": 1,
+    "ingredients": {
+      "corrupt_shard": 4,
+      "crystal": 8,
+      "mythril_bar": 4
+    }
+  },
+  {
+    "id": "blood_idol",
+    "category": "boss",
+    "station": "workbench",
+    "result": "blood_idol",
+    "count": 1,
+    "ingredients": {
+      "bone": 4,
+      "redstone_dust": 4,
+      "corrupt_shard": 2
+    }
+  },
+  {
+    "id": "eclipse_dial",
+    "category": "boss",
+    "station": "anvil",
+    "result": "eclipse_dial",
+    "count": 1,
+    "ingredients": {
+      "gold_bar": 4,
+      "crystal": 3
+    }
+  },
+  {
+    "id": "raid_banner",
+    "category": "boss",
+    "station": "workbench",
+    "result": "raid_banner",
+    "count": 1,
+    "ingredients": {
+      "wood": 4,
+      "fiber": 6,
+      "copper_ore": 2,
+      "gold_ore": 2
+    }
+  },
+  {
+    "id": "storm_horn",
+    "category": "boss",
+    "station": "gem_cutter",
+    "result": "storm_horn",
+    "count": 1,
+    "ingredients": {
+      "crystal": 8,
+      "mythril_bar": 5,
+      "corrupt_shard": 4
+    }
+  },
+  {
+    "id": "village_square",
+    "category": "stations",
+    "station": "hand",
+    "result": "village_square",
+    "count": 1,
+    "ingredients": {
+      "wood": 8,
+      "stone": 8,
+      "iron_bar": 2,
+      "gold_ore": 1
+    }
+  },
+  {
+    "id": "lumber_mill",
+    "category": "stations",
+    "station": "workbench",
+    "result": "lumber_mill",
+    "count": 1,
+    "ingredients": {
+      "wood": 8,
+      "stone": 6
+    }
+  },
+  {
+    "id": "stone_breaker",
+    "category": "stations",
+    "station": "workbench",
+    "result": "stone_breaker",
+    "count": 1,
+    "ingredients": {
+      "stone": 12,
+      "wood_plank": 6
+    }
+  },
+  {
+    "id": "gem_cutter",
+    "category": "stations",
+    "station": "workbench",
+    "result": "gem_cutter",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 4,
+      "stone_brick": 6,
+      "crystal": 2
+    }
+  },
+  {
+    "id": "loom",
+    "category": "stations",
+    "station": "workbench",
+    "result": "loom",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 8,
+      "fiber": 8
+    }
+  },
+  {
+    "id": "health_charm",
+    "category": "armor",
+    "station": "workbench",
+    "result": "health_charm",
+    "count": 1,
+    "ingredients": {
+      "fiber": 6,
+      "berries": 4,
+      "copper_bar": 2
+    }
+  },
+  {
+    "id": "cool_charm",
+    "category": "armor",
+    "station": "gem_cutter",
+    "result": "cool_charm",
+    "count": 1,
+    "ingredients": {
+      "crystal": 3,
+      "iron_bar": 3,
+      "fiber": 4
+    }
+  },
+  {
+    "id": "warm_charm",
+    "category": "armor",
+    "station": "gem_cutter",
+    "result": "warm_charm",
+    "count": 1,
+    "ingredients": {
+      "inferno_ore": 3,
+      "copper_bar": 3,
+      "coal": 4
+    }
+  },
+  {
+    "id": "regen_charm",
+    "category": "armor",
+    "station": "gem_cutter",
+    "result": "regen_charm",
+    "count": 1,
+    "ingredients": {
+      "gold_bar": 4,
+      "health_potion": 2,
+      "crystal": 2
+    }
+  },
+  {
+    "id": "totem_return",
+    "category": "armor",
+    "station": "gem_cutter",
+    "result": "totem_return",
+    "count": 1,
+    "ingredients": {
+      "mythril_bar": 4,
+      "gold_bar": 4,
+      "crystal": 4
+    }
+  },
+  {
+    "id": "glider",
+    "category": "tools",
+    "station": "loom",
+    "result": "glider",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 6,
+      "fiber": 12,
+      "gold_ore": 2
+    }
+  },
+  {
+    "id": "blueprint_kit",
+    "category": "tools",
+    "station": "hand",
+    "result": "blueprint_kit",
+    "count": 1,
+    "ingredients": {
+      "wood": 2,
+      "fiber": 2
+    }
+  },
+  {
+    "id": "wheel_part",
+    "category": "building",
+    "station": "lumber_mill",
+    "result": "wheel_part",
+    "count": 2,
+    "ingredients": {
+      "wood": 3,
+      "wood_plank": 2
+    }
+  },
+  {
+    "id": "thruster_part",
+    "category": "building",
+    "station": "workbench",
+    "result": "thruster_part",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 2,
+      "coal": 3
+    }
+  },
+  {
+    "id": "balloon_part",
+    "category": "building",
+    "station": "loom",
+    "result": "balloon_part",
+    "count": 1,
+    "ingredients": {
+      "fiber": 6,
+      "coal": 2
+    }
+  },
+  {
+    "id": "vehicle_rover",
+    "category": "building",
+    "station": "workbench",
+    "result": "vehicle_rover",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 10,
+      "wheel_part": 4,
+      "thruster_part": 1,
+      "iron_bar": 4,
+      "brightcore": 2
+    }
+  },
+  {
+    "id": "vehicle_boat",
+    "category": "building",
+    "station": "workbench",
+    "result": "vehicle_boat",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 12,
+      "fiber": 6,
+      "iron_bar": 3,
+      "gold_ore": 1
+    }
+  },
+  {
+    "id": "vehicle_airship",
+    "category": "building",
+    "station": "lumber_mill",
+    "result": "vehicle_airship",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 16,
+      "balloon_part": 3,
+      "thruster_part": 2,
+      "brightcore": 3,
+      "crystal": 2
+    }
+  },
+  {
+    "id": "spinning_wheel",
+    "category": "stations",
+    "station": "workbench",
+    "result": "spinning_wheel",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 6,
+      "wooden_rod": 4
+    }
+  },
+  {
+    "id": "grill",
+    "category": "stations",
+    "station": "hand",
+    "result": "grill",
+    "count": 1,
+    "ingredients": {
+      "stone": 8,
+      "wood": 4
+    }
+  },
+  {
+    "id": "grain_mill",
+    "category": "stations",
+    "station": "stone_breaker",
+    "result": "grain_mill",
+    "count": 1,
+    "ingredients": {
+      "cut_stone": 6,
+      "wood_plank": 6
+    }
+  },
+  {
+    "id": "juicer",
+    "category": "stations",
+    "station": "workbench",
+    "result": "juicer",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 6,
+      "marble": 4
+    }
+  },
+  {
+    "id": "metal_smelter",
+    "category": "stations",
+    "station": "stone_breaker",
+    "result": "metal_smelter",
+    "count": 1,
+    "ingredients": {
+      "obsidian_slab": 4,
+      "brightcore": 3,
+      "blast_core": 1
+    }
+  },
+  {
+    "id": "oven",
+    "category": "stations",
+    "station": "metal_smelter",
+    "result": "oven",
+    "count": 1,
+    "ingredients": {
+      "brightcore": 4,
+      "iron_bar": 4,
+      "cut_stone": 6
+    }
+  },
+  {
+    "id": "essence_table",
+    "category": "stations",
+    "station": "gem_cutter",
+    "result": "essence_table",
+    "count": 1,
+    "ingredients": {
+      "cut_amber": 2,
+      "cut_stone": 6,
+      "obsidian_slab": 2
+    }
+  },
+  {
+    "id": "compost_bin",
+    "category": "stations",
+    "station": "hand",
+    "result": "compost_bin",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 5,
+      "fiber": 4
+    }
+  },
+  {
+    "id": "food_processor",
+    "category": "stations",
+    "station": "workbench",
+    "result": "food_processor",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 6,
+      "stone": 6
+    }
+  },
+  {
+    "id": "wooden_rod",
+    "category": "resources",
+    "station": "lumber_mill",
+    "result": "wooden_rod",
+    "count": 3,
+    "ingredients": {
+      "wood": 1
+    }
+  },
+  {
+    "id": "cut_stone",
+    "category": "resources",
+    "station": "stone_breaker",
+    "result": "cut_stone",
+    "count": 2,
+    "ingredients": {
+      "stone": 2
+    }
+  },
+  {
+    "id": "obsidian_slab",
+    "category": "resources",
+    "station": "stone_breaker",
+    "result": "obsidian_slab",
+    "count": 1,
+    "ingredients": {
+      "obsidian": 2
+    }
+  },
+  {
+    "id": "thread",
+    "category": "resources",
+    "station": "spinning_wheel",
+    "result": "thread",
+    "count": 2,
+    "ingredients": {
+      "fiber": 2
+    }
+  },
+  {
+    "id": "cord",
+    "category": "resources",
+    "station": "spinning_wheel",
+    "result": "cord",
+    "count": 1,
+    "ingredients": {
+      "thread": 2
+    }
+  },
+  {
+    "id": "drawstring",
+    "category": "resources",
+    "station": "spinning_wheel",
+    "result": "drawstring",
+    "count": 1,
+    "ingredients": {
+      "silk": 2
+    }
+  },
+  {
+    "id": "fabric",
+    "category": "resources",
+    "station": "loom",
+    "result": "fabric",
+    "count": 1,
+    "ingredients": {
+      "thread": 3
+    }
+  },
+  {
+    "id": "cut_amber",
+    "category": "resources",
+    "station": "gem_cutter",
+    "result": "cut_amber",
+    "count": 1,
+    "ingredients": {
+      "rough_amber": 1
+    }
+  },
+  {
+    "id": "cut_sapphire",
+    "category": "resources",
+    "station": "gem_cutter",
+    "result": "cut_sapphire",
+    "count": 1,
+    "ingredients": {
+      "rough_sapphire": 1
+    }
+  },
+  {
+    "id": "cut_ruby",
+    "category": "resources",
+    "station": "gem_cutter",
+    "result": "cut_ruby",
+    "count": 1,
+    "ingredients": {
+      "rough_ruby": 1
+    }
+  },
+  {
+    "id": "flour",
+    "category": "resources",
+    "station": "grain_mill",
+    "result": "flour",
+    "count": 2,
+    "ingredients": {
+      "wheat": 2
+    }
+  },
+  {
+    "id": "biomass",
+    "category": "resources",
+    "station": "compost_bin",
+    "result": "biomass",
+    "count": 2,
+    "ingredients": {
+      "bone": 2,
+      "fiber": 2
+    }
+  },
+  {
+    "id": "fertilizer",
+    "category": "resources",
+    "station": "compost_bin",
+    "result": "fertilizer",
+    "count": 2,
+    "ingredients": {
+      "wood": 1,
+      "fiber": 2
+    }
+  },
+  {
+    "id": "power_cell",
+    "category": "tools",
+    "station": "workbench",
+    "result": "power_cell",
+    "count": 2,
+    "ingredients": {
+      "biomass": 4,
+      "copper_bar": 1
+    }
+  },
+  {
+    "id": "smelt_copper_bar",
+    "category": "resources",
+    "station": "metal_smelter",
+    "result": "copper_bar",
+    "count": 2,
+    "ingredients": {
+      "copper_ore": 2,
+      "brightcore": 1
+    }
+  },
+  {
+    "id": "smelt_iron_bar",
+    "category": "resources",
+    "station": "metal_smelter",
+    "result": "iron_bar",
+    "count": 2,
+    "ingredients": {
+      "iron_ore": 2,
+      "brightcore": 1
+    }
+  },
+  {
+    "id": "grilled_corn",
+    "category": "food",
+    "station": "grill",
+    "result": "grilled_corn",
+    "count": 2,
+    "ingredients": {
+      "corn": 2
+    }
+  },
+  {
+    "id": "slap_juice",
+    "category": "food",
+    "station": "juicer",
+    "result": "slap_juice",
+    "count": 1,
+    "ingredients": {
+      "slap_berry": 2
+    }
+  },
+  {
+    "id": "snowberry_shake",
+    "category": "food",
+    "station": "juicer",
+    "result": "snowberry_shake",
+    "count": 1,
+    "ingredients": {
+      "berries": 2,
+      "slap_berry": 1
+    }
+  },
+  {
+    "id": "pumpkin_pie",
+    "category": "food",
+    "station": "oven",
+    "result": "pumpkin_pie",
+    "count": 1,
+    "ingredients": {
+      "pumpkin": 1,
+      "flour": 2,
+      "egg": 1
+    }
+  },
+  {
+    "id": "spicy_burger",
+    "category": "food",
+    "station": "oven",
+    "result": "spicy_burger",
+    "count": 1,
+    "ingredients": {
+      "raw_meat": 1,
+      "flour": 1,
+      "slap_berry": 2
+    }
+  },
+  {
+    "id": "fruit_pie",
+    "category": "food",
+    "station": "oven",
+    "result": "fruit_pie",
+    "count": 1,
+    "ingredients": {
+      "berries": 3,
+      "flour": 2
+    }
+  },
+  {
+    "id": "fp_flour",
+    "category": "food",
+    "station": "food_processor",
+    "result": "flour",
+    "count": 3,
+    "ingredients": {
+      "wheat": 2
+    }
+  },
+  {
+    "id": "flexwood_rod",
+    "category": "resources",
+    "station": "lumber_mill",
+    "result": "flexwood_rod",
+    "count": 2,
+    "ingredients": {
+      "flexwood": 2
+    }
+  },
+  {
+    "id": "frostpine_plank",
+    "category": "building",
+    "station": "lumber_mill",
+    "result": "frostpine_plank",
+    "count": 4,
+    "ingredients": {
+      "frostpine": 2
+    }
+  },
+  {
+    "id": "marble_slab",
+    "category": "building",
+    "station": "stone_breaker",
+    "result": "marble_slab",
+    "count": 2,
+    "ingredients": {
+      "marble": 2
+    }
+  },
+  {
+    "id": "obsidian_brick",
+    "category": "building",
+    "station": "stone_breaker",
+    "result": "obsidian_brick",
+    "count": 2,
+    "ingredients": {
+      "obsidian": 2
+    }
+  },
+  {
+    "id": "amber_blade",
+    "category": "weapons",
+    "station": "gem_cutter",
+    "result": "amber_blade",
+    "count": 1,
+    "ingredients": {
+      "cut_amber": 4,
+      "flexwood_rod": 2,
+      "iron_bar": 3
+    }
+  },
+  {
+    "id": "sapphire_staff",
+    "category": "weapons",
+    "station": "gem_cutter",
+    "result": "sapphire_staff",
+    "count": 1,
+    "ingredients": {
+      "cut_sapphire": 4,
+      "frostpine": 3,
+      "gold_bar": 2
+    }
+  },
+  {
+    "id": "ruby_charm",
+    "category": "armor",
+    "station": "gem_cutter",
+    "result": "ruby_charm",
+    "count": 1,
+    "ingredients": {
+      "cut_ruby": 4,
+      "mythril_bar": 3,
+      "fabric": 2
+    }
+  },
+  {
+    "id": "heavy_crossbow",
+    "category": "weapons",
+    "station": "spinning_wheel",
+    "result": "heavy_crossbow",
+    "count": 1,
+    "ingredients": {
+      "flexwood_rod": 3,
+      "drawstring": 3,
+      "iron_bar": 2,
+      "gold_bar": 2,
+      "cut_amber": 1
+    }
+  },
+  {
+    "id": "loom_bed",
+    "category": "stations",
+    "station": "loom",
+    "result": "bed",
+    "count": 1,
+    "ingredients": {
+      "fabric": 4,
+      "wood_plank": 4
+    }
+  },
+  {
+    "id": "smelter_power_cell",
+    "category": "tools",
+    "station": "metal_smelter",
+    "result": "power_cell",
+    "count": 4,
+    "ingredients": {
+      "biomass": 4,
+      "brightcore": 2
+    }
+  },
+  {
+    "id": "fishing_rod",
+    "category": "tools",
+    "station": "workbench",
+    "result": "fishing_rod",
+    "count": 1,
+    "ingredients": {
+      "wood": 3,
+      "fiber": 2
+    }
+  },
+  {
+    "id": "cooked_fish",
+    "category": "consumable",
+    "station": "bonfire",
+    "result": "cooked_fish",
+    "count": 1,
+    "ingredients": {
+      "raw_fish": 1
+    }
+  },
+  {
+    "id": "cooked_fish_grill",
+    "category": "consumable",
+    "station": "grill",
+    "result": "cooked_fish",
+    "count": 1,
+    "ingredients": {
+      "raw_fish": 1
+    }
+  },
+  {
+    "id": "sprinkler",
+    "category": "building",
+    "station": "anvil",
+    "result": "sprinkler",
+    "count": 1,
+    "ingredients": {
+      "copper_bar": 3,
+      "iron_bar": 2,
+      "crystal": 1
+    }
+  },
+  {
+    "id": "mount_whistle",
+    "category": "tools",
+    "station": "workbench",
+    "result": "mount_whistle",
+    "count": 1,
+    "ingredients": {
+      "wood": 2,
+      "iron_bar": 2,
+      "fiber": 2
+    }
+  },
+  {
+    "id": "wolf_collar",
+    "category": "tools",
+    "station": "workbench",
+    "result": "wolf_collar",
+    "count": 1,
+    "ingredients": {
+      "fiber": 3,
+      "iron_bar": 1,
+      "raw_meat": 2
+    }
+  },
+  {
+    "id": "sign",
+    "category": "building",
+    "station": "hand",
+    "result": "sign",
+    "count": 2,
+    "ingredients": {
+      "wood": 2
+    }
+  },
+  {
+    "id": "raft",
+    "category": "tools",
+    "station": "workbench",
+    "result": "raft",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 6,
+      "fiber": 3
+    }
+  },
+  {
+    "id": "dash_boots",
+    "category": "tools",
+    "station": "workbench",
+    "tier": 1,
+    "result": "dash_boots",
+    "count": 1,
+    "ingredients": {
+      "copper_bar": 4,
+      "fiber": 8,
+      "coal": 3
+    }
+  },
+  {
+    "id": "water_boots",
+    "category": "tools",
+    "station": "workbench",
+    "tier": 1,
+    "result": "water_boots",
+    "count": 1,
+    "ingredients": {
+      "copper_bar": 4,
+      "fiber": 6,
+      "mushroom": 3
+    }
+  },
+  {
+    "id": "cloud_boots",
+    "category": "tools",
+    "station": "workbench",
+    "tier": 2,
+    "result": "cloud_boots",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 5,
+      "crystal": 3,
+      "fiber": 6
+    }
+  },
+  {
+    "id": "rocket_boots",
+    "category": "tools",
+    "station": "workbench",
+    "tier": 2,
+    "result": "rocket_boots",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 6,
+      "blast_core": 4,
+      "brightcore": 3
+    }
+  },
+  {
+    "id": "magic_mirror",
+    "category": "tools",
+    "station": "workbench",
+    "tier": 2,
+    "result": "magic_mirror",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 4,
+      "crystal": 4,
+      "rough_sapphire": 2
+    }
+  },
+  {
+    "id": "elytra",
+    "category": "tools",
+    "station": "workbench",
+    "tier": 3,
+    "result": "elytra",
+    "count": 1,
+    "ingredients": {
+      "fledgling_wings": 1,
+      "crystal": 6,
+      "obsidian_slab": 4
+    }
+  },
+  {
+    "id": "training_dummy",
+    "category": "building",
+    "station": "workbench",
+    "tier": 1,
+    "result": "training_dummy",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 4,
+      "fiber": 4
+    }
+  },
+  {
+    "id": "boomerang",
+    "category": "weapons",
+    "station": "workbench",
+    "tier": 1,
+    "result": "boomerang",
+    "count": 1,
+    "ingredients": {
+      "wood_plank": 4,
+      "copper_bar": 3
+    }
+  },
+  {
+    "id": "lightning_tome",
+    "category": "weapons",
+    "station": "workbench",
+    "tier": 2,
+    "result": "lightning_tome",
+    "count": 1,
+    "ingredients": {
+      "crystal": 5,
+      "gold_bar": 3,
+      "fiber": 4
+    }
+  },
+  {
+    "id": "vampiric_blade",
+    "category": "weapons",
+    "station": "workbench",
+    "tier": 3,
+    "result": "vampiric_blade",
+    "count": 1,
+    "ingredients": {
+      "iron_bar": 6,
+      "rough_ruby": 3,
+      "obsidian_slab": 4
+    }
+  }
+]

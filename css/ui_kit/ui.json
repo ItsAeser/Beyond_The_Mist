@@ -1,0 +1,167 @@
+{
+ "stations": {
+  "workbench": {
+   "title": "Crafting Bench",
+   "accent": "#fcc02e"
+  },
+  "lumber_mill": {
+   "title": "Lumber Mill",
+   "accent": "#d99a5b"
+  },
+  "stone_breaker": {
+   "title": "Stone Breaker",
+   "accent": "#cbd5e1"
+  },
+  "spinning_wheel": {
+   "title": "Spinning Wheel",
+   "accent": "#f9a8d4"
+  },
+  "loom": {
+   "title": "Loom",
+   "accent": "#c4b5fd"
+  },
+  "furnace": {
+   "title": "Furnace",
+   "accent": "#fb923c"
+  },
+  "metal_smelter": {
+   "title": "Metal Smelter",
+   "accent": "#f87171"
+  },
+  "anvil": {
+   "title": "Anvil",
+   "accent": "#94a3b8"
+  },
+  "gem_cutter": {
+   "title": "Gem Cutter",
+   "accent": "#67e8f9"
+  },
+  "bonfire": {
+   "title": "Bonfire",
+   "accent": "#fdba74"
+  },
+  "grill": {
+   "title": "Grill",
+   "accent": "#fca5a5"
+  },
+  "grain_mill": {
+   "title": "Grain Mill",
+   "accent": "#fde047"
+  },
+  "juicer": {
+   "title": "Juicer",
+   "accent": "#a3e635"
+  },
+  "oven": {
+   "title": "Oven",
+   "accent": "#fbbf24"
+  },
+  "compost_bin": {
+   "title": "Compost Bin",
+   "accent": "#86efac"
+  },
+  "food_processor": {
+   "title": "Food Processor",
+   "accent": "#5eead4"
+  },
+  "hand": {
+   "title": "Hand Crafting",
+   "accent": "#fcc02e"
+  }
+ },
+ "demo": {
+  "inventory": {
+   "wood": 64,
+   "wood_plank": 32,
+   "stone": 18,
+   "coal": 7,
+   "torch": 12,
+   "raw_meat": 3,
+   "coin": 240,
+   "bone": 5
+  },
+  "chest": {
+   "wood": 20,
+   "stone": 40,
+   "coal": 9,
+   "bone": 2
+  }
+ },
+ "enchants": [
+  [
+   "Sharpness",
+   "+22% combat damage",
+   2
+  ],
+  [
+   "Efficiency",
+   "+45% mining speed",
+   2
+  ],
+  [
+   "Fortune",
+   "+1 ore or crop drop",
+   3
+  ],
+  [
+   "Mending",
+   "Heals on every kill",
+   3
+  ],
+  [
+   "Arcane",
+   "+30% magic crit",
+   2
+  ]
+ ],
+ "settings": {
+  "Video": [
+   [
+    "Screen shake",
+    "checkbox"
+   ],
+   [
+    "Cloud shadows",
+    "checkbox"
+   ],
+   [
+    "Particles",
+    "checkbox"
+   ]
+  ],
+  "Audio": [
+   [
+    "Master volume",
+    "range"
+   ],
+   [
+    "Music",
+    "range"
+   ],
+   [
+    "Effects",
+    "range"
+   ]
+  ],
+  "Gameplay": [
+   [
+    "Keep inventory on death",
+    "checkbox"
+   ],
+   [
+    "Auto-switch best tool",
+    "checkbox"
+   ]
+  ],
+  "Controls": [
+   [
+    "Inventory: Tab",
+    "text"
+   ],
+   [
+    "Hand crafting: C",
+    "text"
+   ]
+  ]
+ }
+}
